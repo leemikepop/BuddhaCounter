@@ -20,11 +20,53 @@ const TOOLS_DIR = __dirname;
 const PROJECT_ROOT = path.resolve(TOOLS_DIR, '..');
 const AUDIO_DIR = path.join(PROJECT_ROOT, 'assets', 'audio');
 const EDIT_DIR = path.join(AUDIO_DIR, 'edit');
+const CHANT_SONGS_DART = path.join(PROJECT_ROOT, 'lib', 'core', 'constants', 'chant_songs.dart');
 const TEMP_DIR = path.join(os.tmpdir(), 'buddha_counter_studio');
 
 fs.mkdirSync(TEMP_DIR, { recursive: true });
 
 const tempFiles = new Map(); // id -> { filePath, filename, createdAt }
+
+function cleanupOldTempFiles(maxAgeMs = 12 * 3600 * 1000) {
+  try {
+    const now = Date.now();
+    for (const name of fs.readdirSync(TEMP_DIR)) {
+      const fp = path.join(TEMP_DIR, name);
+      try {
+        const st = fs.statSync(fp);
+        if (st.isFile() && now - st.mtimeMs > maxAgeMs) {
+          fs.unlinkSync(fp);
+        }
+      } catch (_) {}
+    }
+  } catch (_) {}
+}
+cleanupOldTempFiles();
+
+function readChantSongsFromDart() {
+  if (!fs.existsSync(CHANT_SONGS_DART)) return [];
+  try {
+    const src = fs.readFileSync(CHANT_SONGS_DART, 'utf8');
+    const songs = [];
+    const blockRe = /ChantSong\s*\(([\s\S]*?)\)\s*,/g;
+    let m;
+    while ((m = blockRe.exec(src)) !== null) {
+      const body = m[1];
+      const idMatch = /\bid\s*:\s*(\d+)/.exec(body);
+      const titleMatch = /\btitle\s*:\s*'((?:\\'|[^'])*)'/.exec(body);
+      if (!idMatch || !titleMatch) continue;
+      const beatMatch = /\bbeatIntervalMs\s*:\s*(\d+)/.exec(body);
+      songs.push({
+        id: Number(idMatch[1]),
+        title: titleMatch[1].replace(/\\'/g, "'"),
+        beatMs: beatMatch ? Number(beatMatch[1]) : null,
+      });
+    }
+    return songs;
+  } catch (_) {
+    return [];
+  }
+}
 
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -168,14 +210,14 @@ function listAudioFilesInDir(dirPath) {
     .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant-TW', { numeric: true }));
 }
 
-function collectRequestBody(req, maxBytes = 150 * 1024 * 1024) {
+function collectRequestBody(req, maxBytes = 10 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
     req.on('data', (chunk) => {
       total += chunk.length;
       if (total > maxBytes) {
-        reject(new Error('檔案超過大小上限 (150MB)'));
+        reject(new Error('請求內容超過上限'));
         req.destroy();
         return;
       }
@@ -183,6 +225,36 @@ function collectRequestBody(req, maxBytes = 150 * 1024 * 1024) {
     });
     req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
+  });
+}
+
+function streamRequestToFile(req, destPath, maxBytes = 2 * 1024 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    let total = 0;
+    let settled = false;
+    const ws = fs.createWriteStream(destPath);
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      ws.destroy();
+      try { fs.unlinkSync(destPath); } catch (_) {}
+      reject(err);
+    };
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        req.destroy();
+        fail(new Error('檔案超過大小上限 (2GB)'));
+      }
+    });
+    req.on('error', fail);
+    ws.on('error', fail);
+    ws.on('finish', () => {
+      if (settled) return;
+      settled = true;
+      resolve(total);
+    });
+    req.pipe(ws);
   });
 }
 
@@ -263,6 +335,7 @@ const server = http.createServer(async (req, res) => {
         ffmpegReady: ffCheck.ok,
         ffmpegVersion: firstLine,
         projectRoot: PROJECT_ROOT,
+        songs: readChantSongsFromDart(),
         files: {
           edit: listAudioFilesInDir(EDIT_DIR),
           audio: listAudioFilesInDir(AUDIO_DIR),
@@ -298,19 +371,19 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 5. 上傳本地檔案至暫存區並執行 ffprobe
+    // 5. 上傳本地檔案至暫存區並執行 ffprobe（串流寫入支援大音檔）
     if (req.method === 'POST' && pathname === '/api/upload') {
       const rawName = decodeURIComponent(req.headers['x-filename'] || 'input.mp3');
       const safeName = sanitizeFilename(rawName);
       const ext = path.extname(safeName) || '.mp3';
-      const buf = await collectRequestBody(req);
-      if (!buf.length) {
+      const tempId = `in_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const tempPath = path.join(TEMP_DIR, `${tempId}${ext}`);
+      const size = await streamRequestToFile(req, tempPath);
+      if (!size) {
+        try { fs.unlinkSync(tempPath); } catch (_) {}
         sendJson(res, 400, { ok: false, error: '上傳內容為空' });
         return;
       }
-      const tempId = `in_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      const tempPath = path.join(TEMP_DIR, `${tempId}${ext}`);
-      fs.writeFileSync(tempPath, buf);
       tempFiles.set(tempId, { filePath: tempPath, filename: safeName, createdAt: Date.now() });
 
       const probe = await runFfprobe(tempPath);
@@ -318,7 +391,7 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         tempId,
         filename: safeName,
-        size: buf.length,
+        size,
         probe,
       });
       return;

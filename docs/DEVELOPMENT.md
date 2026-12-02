@@ -153,7 +153,7 @@ artifact 保留 14 天；workflow 不會自己 commit 回 repo。
 
 ### 佛曲工作站（剪輯、轉檔、打時間標記）
 
-雙擊 `tools/啟動佛曲工作站.bat`（需要 Node.js 與 ffmpeg），瀏覽器會打開 `tools/marker_recorder.html`：
+雙擊 `tools/audio_editer.bat`（需要 Node.js 與 ffmpeg），瀏覽器會打開 `tools/marker_recorder.html`：
 可剪輯、轉成 `.ogg`、音量標準化、清理 metadata，並在聽的時候按鍵記錄每句佛號的時間標記，
 產生的標記貼回 `lib/core/constants/chant_songs.dart`。
 
