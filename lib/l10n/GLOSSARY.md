@@ -55,7 +55,7 @@ Chin Kung / Yinguang 的通行英文名、英文維基百科）修訂過一次�
 | 四字 | 四字 | 4-char |
 | 六字 | 六字 | 6-char |
 | 快板 | 快板 | Fast |
-| 快中板 | 快中板 | Brisk |
+| 中板 | 中板 | Medium |
 | 慢板 | 慢板 | Slow |
 | 地鐘 | 地钟 | Earth bell |
 | 靈巖梵唄 | 灵岩梵呗 | Ling Yen chant |

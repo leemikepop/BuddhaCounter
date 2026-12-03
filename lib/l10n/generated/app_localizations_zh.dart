@@ -529,7 +529,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chantTagBrisk => '快板';
 
   @override
-  String get chantTagBriskMedium => '快中板';
+  String get chantTagBriskMedium => '中板';
 
   @override
   String get chantTagSlowSolemn => '慢板';
@@ -1430,7 +1430,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get chantTagBrisk => '快板';
 
   @override
-  String get chantTagBriskMedium => '快中板';
+  String get chantTagBriskMedium => '中板';
 
   @override
   String get chantTagSlowSolemn => '慢板';

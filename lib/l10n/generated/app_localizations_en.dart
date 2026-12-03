@@ -544,7 +544,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chantTagBrisk => 'Fast';
 
   @override
-  String get chantTagBriskMedium => 'Brisk';
+  String get chantTagBriskMedium => 'Medium';
 
   @override
   String get chantTagSlowSolemn => 'Slow';

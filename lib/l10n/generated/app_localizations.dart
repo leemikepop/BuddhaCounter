@@ -1006,10 +1006,10 @@ abstract class AppLocalizations {
   /// **'快板'**
   String get chantTagBrisk;
 
-  /// 佛曲分類：快板或中板
+  /// 佛曲分類：中板
   ///
   /// In zh, this message translates to:
-  /// **'快中板'**
+  /// **'中板'**
   String get chantTagBriskMedium;
 
   /// 佛曲分類：慢板

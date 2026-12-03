@@ -814,9 +814,9 @@
   "@chantTagBrisk": {
     "description": "佛曲分類：快板"
   },
-  "chantTagBriskMedium": "快中板",
+  "chantTagBriskMedium": "中板",
   "@chantTagBriskMedium": {
-    "description": "佛曲分類：快板或中板"
+    "description": "佛曲分類：中板"
   },
   "chantTagSlowSolemn": "慢板",
   "@chantTagSlowSolemn": {
