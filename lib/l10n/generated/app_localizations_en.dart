@@ -535,28 +535,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetSyncNow => 'Sync widget now';
 
   @override
-  String get chantTagFourCharAmitabha => '4-char Amitabha';
+  String get chantTagFourCharAmitabha => '4-char';
 
   @override
-  String get chantTagSixCharAmitabha => '6-char Amitabha';
+  String get chantTagSixCharAmitabha => '6-char';
 
   @override
-  String get chantTagBodhisattvaMantra => 'Bodhisattvas & mantras';
-
-  @override
-  String get chantTagPilgrimage => 'Pilgrimage';
-
-  @override
-  String get chantTagLingyan => 'Ling Yen chant';
-
-  @override
-  String get chantTagMasterChant => 'Masters';
+  String get chantTagBrisk => 'Fast';
 
   @override
   String get chantTagBriskMedium => 'Brisk';
 
   @override
   String get chantTagSlowSolemn => 'Slow';
+
+  @override
+  String get chantTagEarthBell => 'Earth bell';
+
+  @override
+  String get chantTagLingyan => 'Ling Yen chant';
+
+  @override
+  String get chantTagChenYouHong => 'Chen You-hong';
+
+  @override
+  String get chantTagAI => 'AI';
 
   @override
   String get commonPlay => 'Play';

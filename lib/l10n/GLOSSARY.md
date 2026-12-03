@@ -52,14 +52,15 @@ Chin Kung / Yinguang 的通行英文名、英文維基百科）修訂過一次�
 
 | 繁中 | 簡中 | 英文 |
 |---|---|---|
-| 四字彌陀 | 四字弥陀 | 4-char Amitabha |
-| 六字彌陀 | 六字弥陀 | 6-char Amitabha |
-| 菩薩・持咒 | 菩萨・持咒 | Bodhisattvas & mantras |
-| 朝山聖號 | 朝山圣号 | Pilgrimage |
-| 靈巖梵唄 | 灵岩梵呗 | Ling Yen chant |
-| 法師大德 | 法师大德 | Masters |
+| 四字 | 四字 | 4-char |
+| 六字 | 六字 | 6-char |
+| 快板 | 快板 | Fast |
 | 快中板 | 快中板 | Brisk |
 | 慢板 | 慢板 | Slow |
+| 地鐘 | 地钟 | Earth bell |
+| 靈巖梵唄 | 灵岩梵呗 | Ling Yen chant |
+| 陳有宏 | 陈有宏 | Chen You-hong |
+| AI | AI | AI |
 
 ## 道場與演唱者
 
@@ -72,12 +73,15 @@ Chin Kung / Yinguang 的通行英文名、英文維基百科）修訂過一次�
 | 佛光山 | 佛光山 | Fo Guang Shan |
 | 祥林精舍 | 祥林精舍 | Xianglin Vihara |
 | 沙鹿彌陀念佛堂 | 沙鹿弥陀念佛堂 | Shalu Amitabha Hall |
+| 和安宮 | 和安宫 | He'an Temple |
 | 淨空法師 | 净空法师 | Ven. Master Chin Kung |
 | 悟道法師 | 悟道法师 | Ven. Wu Dao |
 | 悟行法師 | 悟行法师 | Ven. Wu Xing |
 | 開松法師 | 开松法师 | Ven. Kai Song |
 | 淨宗法師 | 净宗法师 | Ven. Jing Zong |
 | 印光大師 | 印光大师 | Great Master Yinguang |
-| 陳有宏居士 | 陈有宏居士 | Upasaka Chen You-hong |
+| 陳有宏 / 陳有宏居士 | 陈有宏 / 陈有宏居士 | Chen You-hong / Upasaka Chen You-hong |
 | 夏蓮居老居士 | 夏莲居老居士 | Elder Upasaka Xia Lianju |
 | 沙彌師父 | 沙弥师父 | Novice Monk |
+| 念佛回家 | 念佛回家 | Homeward with Amitabha |
+| 梵境 MANTRA REALM | 梵境 MANTRA REALM | Mantra Realm |

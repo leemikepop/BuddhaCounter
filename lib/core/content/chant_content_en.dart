@@ -28,7 +28,7 @@ class ChantContentEn extends ChantContent {
         18: 'Namo Amitabha Buddha - 6- and 4-character - male & female duet',
         19: 'Namo Amitabha Buddha - five-stage breathing, with music',
         20: 'Namo Amitabha Buddha - slow recitation - Ven. Jing Zong',
-        21: 'Namo Amitabha Buddha - Taiwanese, slow - Shalu Amitabha Hall - Upasaka Chen You-hong',
+        21: 'Namo Amitabha Buddha - Taiwanese, slow - Chen You-hong',
         22: 'Namo Amitabha Buddha - Elder Upasaka Xia Lianju',
         23: 'Namo Amitabha Buddha - Six Paramitas - Ling Yen Chant - Novice Monk',
         24: 'Namo Amitabha Buddha - Remembering Our Teacher - Ling Yen Chant - Novice Monk',
@@ -41,6 +41,13 @@ class ChantContentEn extends ChantContent {
         31: 'Amitabha Buddha - earth-bell recitation, fast - Ven. Wu Xing',
         32: 'Amitabha Buddha - earth-bell recitation, very fast - Ven. Wu Xing',
         33: 'Namo Amitabha Buddha - Light of the Buddha Shines Always - Homeward with Amitabha',
+        34: 'Namo Amitabha Buddha - Embraced by the Light - Homeward with Amitabha',
+        35: 'Amitabha Buddha - Deep Bell & Drum - Mantra Realm',
+        36: 'Namo Amitabha Buddha - Prostration & Vows - Chen You-hong',
+        37: 'Namo Amitabha Buddha - 6-character recitation - Chen You-hong',
+        38: 'Namo Shakyamuni Buddha - Prostration & Vows - Chen You-hong',
+        39: 'Amitabha Buddha - earth-bell recitation - Chen You-hong',
+        40: 'Amitabha Buddha - earth-bell recitation - He\'an Temple',
       };
 
   @override
@@ -53,10 +60,13 @@ class ChantContentEn extends ChantContent {
         '開松法師': 'Ven. Kai Song',
         '靈巖山寺': 'Ling Yen Mountain Temple',
         '淨宗法師': 'Ven. Jing Zong',
+        '陳有宏': 'Chen You-hong',
         '陳有宏居士': 'Upasaka Chen You-hong',
         '夏蓮居老居士': 'Elder Upasaka Xia Lianju',
         '沙彌師父': 'Novice Monk',
         '靈巖梵唄': 'Ling Yen Chant',
+        '念佛回家': 'Homeward with Amitabha',
+        '梵境 MANTRA REALM': 'Mantra Realm',
       };
 
   @override

@@ -802,29 +802,17 @@
   "@widgetSyncNow": {
     "description": "按鈕：立即同步小工具"
   },
-  "chantTagFourCharAmitabha": "四字彌陀",
+  "chantTagFourCharAmitabha": "四字",
   "@chantTagFourCharAmitabha": {
     "description": "佛曲分類：四字「阿彌陀佛」"
   },
-  "chantTagSixCharAmitabha": "六字彌陀",
+  "chantTagSixCharAmitabha": "六字",
   "@chantTagSixCharAmitabha": {
     "description": "佛曲分類：六字「南無阿彌陀佛」"
   },
-  "chantTagBodhisattvaMantra": "菩薩・持咒",
-  "@chantTagBodhisattvaMantra": {
-    "description": "佛曲分類：菩薩聖號與咒語"
-  },
-  "chantTagPilgrimage": "朝山聖號",
-  "@chantTagPilgrimage": {
-    "description": "佛曲分類：朝山聖號"
-  },
-  "chantTagLingyan": "靈巖梵唄",
-  "@chantTagLingyan": {
-    "description": "佛曲分類：靈巖山寺梵唄"
-  },
-  "chantTagMasterChant": "法師大德",
-  "@chantTagMasterChant": {
-    "description": "佛曲分類：法師大德領唱"
+  "chantTagBrisk": "快板",
+  "@chantTagBrisk": {
+    "description": "佛曲分類：快板"
   },
   "chantTagBriskMedium": "快中板",
   "@chantTagBriskMedium": {
@@ -833,6 +821,22 @@
   "chantTagSlowSolemn": "慢板",
   "@chantTagSlowSolemn": {
     "description": "佛曲分類：慢板"
+  },
+  "chantTagEarthBell": "地鐘",
+  "@chantTagEarthBell": {
+    "description": "佛曲分類：地鐘念佛"
+  },
+  "chantTagLingyan": "靈巖梵唄",
+  "@chantTagLingyan": {
+    "description": "佛曲分類：靈巖山寺梵唄"
+  },
+  "chantTagChenYouHong": "陳有宏",
+  "@chantTagChenYouHong": {
+    "description": "佛曲分類：陳有宏居士領唱"
+  },
+  "chantTagAI": "AI",
+  "@chantTagAI": {
+    "description": "佛曲分類：AI 創作"
   },
   "commonPlay": "播放",
   "@commonPlay": {

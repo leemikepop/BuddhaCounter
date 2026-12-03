@@ -520,28 +520,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get widgetSyncNow => '立即同步桌面小工具';
 
   @override
-  String get chantTagFourCharAmitabha => '四字彌陀';
+  String get chantTagFourCharAmitabha => '四字';
 
   @override
-  String get chantTagSixCharAmitabha => '六字彌陀';
+  String get chantTagSixCharAmitabha => '六字';
 
   @override
-  String get chantTagBodhisattvaMantra => '菩薩・持咒';
-
-  @override
-  String get chantTagPilgrimage => '朝山聖號';
-
-  @override
-  String get chantTagLingyan => '靈巖梵唄';
-
-  @override
-  String get chantTagMasterChant => '法師大德';
+  String get chantTagBrisk => '快板';
 
   @override
   String get chantTagBriskMedium => '快中板';
 
   @override
   String get chantTagSlowSolemn => '慢板';
+
+  @override
+  String get chantTagEarthBell => '地鐘';
+
+  @override
+  String get chantTagLingyan => '靈巖梵唄';
+
+  @override
+  String get chantTagChenYouHong => '陳有宏';
+
+  @override
+  String get chantTagAI => 'AI';
 
   @override
   String get commonPlay => '播放';
@@ -1418,28 +1421,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get widgetSyncNow => '立即同步桌面小组件';
 
   @override
-  String get chantTagFourCharAmitabha => '四字弥陀';
+  String get chantTagFourCharAmitabha => '四字';
 
   @override
-  String get chantTagSixCharAmitabha => '六字弥陀';
+  String get chantTagSixCharAmitabha => '六字';
 
   @override
-  String get chantTagBodhisattvaMantra => '菩萨・持咒';
-
-  @override
-  String get chantTagPilgrimage => '朝山圣号';
-
-  @override
-  String get chantTagLingyan => '灵岩梵呗';
-
-  @override
-  String get chantTagMasterChant => '法师大德';
+  String get chantTagBrisk => '快板';
 
   @override
   String get chantTagBriskMedium => '快中板';
 
   @override
   String get chantTagSlowSolemn => '慢板';
+
+  @override
+  String get chantTagEarthBell => '地钟';
+
+  @override
+  String get chantTagLingyan => '灵岩梵呗';
+
+  @override
+  String get chantTagChenYouHong => '陈有宏';
+
+  @override
+  String get chantTagAI => 'AI';
 
   @override
   String get commonPlay => '播放';

@@ -991,38 +991,20 @@ abstract class AppLocalizations {
   /// 佛曲分類：四字「阿彌陀佛」
   ///
   /// In zh, this message translates to:
-  /// **'四字彌陀'**
+  /// **'四字'**
   String get chantTagFourCharAmitabha;
 
   /// 佛曲分類：六字「南無阿彌陀佛」
   ///
   /// In zh, this message translates to:
-  /// **'六字彌陀'**
+  /// **'六字'**
   String get chantTagSixCharAmitabha;
 
-  /// 佛曲分類：菩薩聖號與咒語
+  /// 佛曲分類：快板
   ///
   /// In zh, this message translates to:
-  /// **'菩薩・持咒'**
-  String get chantTagBodhisattvaMantra;
-
-  /// 佛曲分類：朝山聖號
-  ///
-  /// In zh, this message translates to:
-  /// **'朝山聖號'**
-  String get chantTagPilgrimage;
-
-  /// 佛曲分類：靈巖山寺梵唄
-  ///
-  /// In zh, this message translates to:
-  /// **'靈巖梵唄'**
-  String get chantTagLingyan;
-
-  /// 佛曲分類：法師大德領唱
-  ///
-  /// In zh, this message translates to:
-  /// **'法師大德'**
-  String get chantTagMasterChant;
+  /// **'快板'**
+  String get chantTagBrisk;
 
   /// 佛曲分類：快板或中板
   ///
@@ -1035,6 +1017,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'慢板'**
   String get chantTagSlowSolemn;
+
+  /// 佛曲分類：地鐘念佛
+  ///
+  /// In zh, this message translates to:
+  /// **'地鐘'**
+  String get chantTagEarthBell;
+
+  /// 佛曲分類：靈巖山寺梵唄
+  ///
+  /// In zh, this message translates to:
+  /// **'靈巖梵唄'**
+  String get chantTagLingyan;
+
+  /// 佛曲分類：陳有宏居士領唱
+  ///
+  /// In zh, this message translates to:
+  /// **'陳有宏'**
+  String get chantTagChenYouHong;
+
+  /// 佛曲分類：AI 創作
+  ///
+  /// In zh, this message translates to:
+  /// **'AI'**
+  String get chantTagAI;
 
   /// 通用：播放
   ///
