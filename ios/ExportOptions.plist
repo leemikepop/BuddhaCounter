@@ -16,6 +16,8 @@
 		<string>CountApp_AppStore</string>
 		<key>app.CountApp.BuddhaCounterWidgetExtension</key>
 		<string>CountApp_Widget_AppStore</string>
+		<key>app.CountApp.watchkitapp</key>
+		<string>CountApp_Watch_AppStore</string>
 	</dict>
 	<key>stripSwiftSymbols</key>
 	<true/>

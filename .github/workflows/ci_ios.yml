@@ -49,8 +49,30 @@ jobs:
       - name: Run Automated Tests
         run: flutter test
 
+      - name: Prepare Apple Watch Bundled Chant Audio
+        run: bash tools/prepare_watch_audio.sh
+
       - name: Build iOS (No Codesign Check)
         run: flutter build ios --release --no-codesign
+
+      - name: Verify Embedded Apple Watch App & Audio
+        run: |
+          WATCH_APP="build/ios/iphoneos/Runner.app/Watch/BuddhaCounterWatch.app"
+          if [ ! -d "$WATCH_APP" ]; then
+            echo "::error::Embedded Watch App not found at $WATCH_APP"
+            exit 1
+          fi
+          if [ ! -f "$WATCH_APP/chant_catalog.json" ]; then
+            echo "::error::chant_catalog.json missing inside $WATCH_APP"
+            exit 1
+          fi
+          AUDIO_COUNT=$(find "$WATCH_APP/BundledAudio" -maxdepth 1 -name "song_*.m4a" | wc -l | tr -d ' ')
+          echo "Embedded Watch App audio tracks: $AUDIO_COUNT"
+          if [ "$AUDIO_COUNT" -lt 1 ]; then
+            echo "::error::No bundled .m4a tracks found inside $WATCH_APP/BundledAudio"
+            exit 1
+          fi
+          du -sh "$WATCH_APP"
 
       - name: Package IPA
         run: |

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/practice_record_service.dart';
 import '../../core/services/storage_service.dart';
+import '../../core/services/watch_sync_service.dart';
 import '../settings/tap_feedback.dart';
 
 /// 今日功課：手動 / 自動計數、手動與每日目標、功課月曆紀錄、每日提醒、桌面小工具同步。
@@ -16,11 +19,13 @@ class PracticeController extends ChangeNotifier {
     required PracticeRecordService records,
     required NotificationService notifications,
     required TapFeedback feedback,
+    WatchSyncService? watchSync,
     DateTime Function()? clock,
   })  : _storage = storage,
         _records = records,
         _notifications = notifications,
         _feedback = feedback,
+        _watchSync = watchSync,
         _now = clock ?? DateTime.now,
         _count = storage.getCounter(),
         _autoCount = storage.getAutoCounter(),
@@ -28,12 +33,18 @@ class PracticeController extends ChangeNotifier {
         _dailyTargetCount = storage.getDailyTargetCount() {
     _records.syncWidget();
     checkDateRollover();
+    _initWatchSync();
   }
 
   final StorageService _storage;
   final PracticeRecordService _records;
   final NotificationService _notifications;
   final TapFeedback _feedback;
+  final WatchSyncService? _watchSync;
+
+  StreamSubscription<List<WatchCountBatch>>? _watchSub;
+  final Set<String> _appliedWatchBatchIds = <String>{};
+  bool _disposed = false;
 
   /// 目前時間 (測試可注入假的時鐘來模擬跨過午夜)
   final DateTime Function() _now;
@@ -71,6 +82,7 @@ class PracticeController extends ChangeNotifier {
     _records.addCount(_now(), manual: 1);
     _markActiveToday();
     _feedback.count();
+    _scheduleWatchSync();
     notifyListeners();
   }
 
@@ -95,6 +107,7 @@ class PracticeController extends ChangeNotifier {
     _setAutoCount(_autoCount + beats);
     _records.addCount(_now(), auto: beats);
     _markActiveToday();
+    _scheduleWatchSync();
     notifyListeners();
   }
 
@@ -124,6 +137,7 @@ class PracticeController extends ChangeNotifier {
     _dailyTargetCount = value;
     _storage.setDailyTargetCount(value);
     _records.syncWidget();
+    _scheduleWatchSync();
     notifyListeners();
   }
 
@@ -150,6 +164,7 @@ class PracticeController extends ChangeNotifier {
 
     _storage.setLastActiveDate(todayKey);
     _records.syncWidget();
+    _scheduleWatchSync();
     notifyListeners();
   }
 
@@ -187,7 +202,106 @@ class PracticeController extends ChangeNotifier {
   void _afterRecordEdit(DateTime date) {
     // 今天的紀錄被改過，就不能再被當成「舊版誤複製的資料」清掉
     if (_isToday(date)) _markActiveToday();
+    _scheduleWatchSync();
     notifyListeners();
+  }
+
+  // --- Apple Watch 同步 ---
+
+  void _initWatchSync() {
+    final watchSync = _watchSync;
+    if (watchSync == null || !watchSync.isSupported) return;
+    _watchSub = watchSync.incomingBatches.listen((batches) {
+      unawaited(applyWatchBatches(batches));
+    });
+    unawaited(syncFromWatch());
+  }
+
+  /// 從 Apple Watch 佇列取出尚未合併的計數批次，並把最新快照推回手錶。
+  Future<void> syncFromWatch() async {
+    final watchSync = _watchSync;
+    if (_disposed || watchSync == null || !watchSync.isSupported) return;
+    final pending = await watchSync.drainPendingBatches();
+    if (_disposed) return;
+    if (pending.isNotEmpty) {
+      await applyWatchBatches(pending);
+    } else {
+      await flushWatchSync();
+    }
+  }
+
+  /// 合併來自 Apple Watch 的計數批次。
+  ///
+  /// 依設計規則：只累加到對應日期的「功課月曆紀錄」，不改動手機上的手動計數器 [count]。
+  /// 回傳本次實際新累加的總聲數。
+  Future<int> applyWatchBatches(List<WatchCountBatch> batches) async {
+    if (_disposed || batches.isEmpty) return 0;
+
+    final ackIds = <String>[];
+    var totalAdded = 0;
+
+    for (final batch in batches) {
+      if (batch.batchId.isEmpty || batch.delta <= 0) continue;
+      final date = batch.parseDate();
+      if (date == null) continue;
+
+      ackIds.add(batch.batchId);
+      if (!_appliedWatchBatchIds.add(batch.batchId)) continue;
+
+      await _records.addCount(date, manual: batch.delta);
+      if (_disposed) return totalAdded;
+
+      totalAdded += batch.delta;
+      if (_isToday(date)) {
+        _markActiveToday();
+      }
+    }
+
+    // 控制記憶體去重集合大小（原生端另有持久化 200 筆 ack 保護）
+    while (_appliedWatchBatchIds.length > 500) {
+      _appliedWatchBatchIds.remove(_appliedWatchBatchIds.first);
+    }
+
+    if (ackIds.isNotEmpty) {
+      await _watchSync?.ackBatches(ackIds);
+    }
+
+    if (_disposed) return totalAdded;
+
+    if (totalAdded > 0) {
+      notifyListeners();
+      await _records.syncWidget();
+    }
+
+    if (ackIds.isNotEmpty || totalAdded > 0) {
+      await flushWatchSync();
+    }
+
+    return totalAdded;
+  }
+
+  WatchSyncSnapshot _buildWatchSnapshot() {
+    final now = _now();
+    return WatchSyncSnapshot(
+      todayCount: _records.getCount(now),
+      dailyTargetCount: _dailyTargetCount,
+      streakDays: _records.calculateStreak(now),
+      dateKey: PracticeRecordService.formatDateKey(now),
+      languageCode: _watchSync?.languageCode ?? 'zh-Hant',
+      updatedAtMs: now.millisecondsSinceEpoch,
+    );
+  }
+
+  void _scheduleWatchSync() {
+    if (_disposed) return;
+    _watchSync?.scheduleSnapshotPush(_buildWatchSnapshot);
+  }
+
+  /// 取消防抖，立刻推送最新快照給 Apple Watch (退到背景、切換語言或合併完畢時呼叫)。
+  Future<void> flushWatchSync() async {
+    final watchSync = _watchSync;
+    if (_disposed || watchSync == null || !watchSync.isSupported) return;
+    await watchSync.flushSnapshot(_buildWatchSnapshot());
   }
 
   // --- 桌面小工具 ---
@@ -244,6 +358,10 @@ class PracticeController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
+    unawaited(_watchSub?.cancel());
+    _watchSub = null;
+    _watchSync?.dispose();
     _records.dispose();
     super.dispose();
   }

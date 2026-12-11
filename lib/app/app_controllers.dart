@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import '../core/services/audio_service.dart';
 import '../core/services/notification_service.dart';
 import '../core/services/practice_record_service.dart';
 import '../core/services/storage_service.dart';
+import '../core/services/watch_sync_service.dart';
 import '../features/auto_count/auto_count_controller.dart';
 import '../features/playback/playback_controller.dart';
 import '../features/practice/practice_controller.dart';
@@ -25,27 +28,33 @@ class AppControllers {
     required this.stopwatch,
     required this.playback,
     required this.autoCount,
-  });
+    required VoidCallback onLocaleChanged,
+  }) : _onLocaleChanged = onLocaleChanged {
+    locale.addListener(_onLocaleChanged);
+  }
 
   factory AppControllers.create({
     required StorageService storage,
     required AudioService audio,
     NotificationService? notifications,
     PracticeRecordService? records,
+    WatchSyncService? watchSync,
     List<Locale>? deviceLocales,
     DateTime Function()? clock,
   }) {
     notifications ??= NotificationService(storage);
     records ??= PracticeRecordService(storage);
+    watchSync ??= WatchSyncService();
 
     final settings = SettingsController(storage);
     final feedback = TapFeedback(audio, settings);
-    // 語言要最先套用：曲目名稱、小工具與通知文字都依賴它
+    // 語言要最先套用：曲目名稱、小工具、通知與 Apple Watch 文字都依賴它
     final locale = LocaleController(
       storage: storage,
       records: records,
       notifications: notifications,
       audio: audio,
+      watchSync: watchSync,
       deviceLocales: deviceLocales,
     );
     final practice = PracticeController(
@@ -53,6 +62,7 @@ class AppControllers {
       records: records,
       notifications: notifications,
       feedback: feedback,
+      watchSync: watchSync,
       clock: clock,
     );
     final playback = PlaybackController(audio: audio, storage: storage);
@@ -70,8 +80,11 @@ class AppControllers {
       stopwatch: SessionStopwatch(),
       playback: playback,
       autoCount: autoCount,
+      onLocaleChanged: () => unawaited(practice.flushWatchSync()),
     );
   }
+
+  final VoidCallback _onLocaleChanged;
 
   final SettingsController settings;
   final TapFeedback feedback;
@@ -98,6 +111,7 @@ class AppControllers {
   }
 
   void dispose() {
+    locale.removeListener(_onLocaleChanged);
     autoCount.dispose();
     playback.dispose();
     stopwatch.dispose();

@@ -1,0 +1,617 @@
+[
+  {
+    "id": 0,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字四音-華藏淨宗-悟道法師.ogg",
+    "watchFile": "song_0.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字四音-華藏淨宗-悟道法師",
+      "zh-Hans": "阿弥陀佛-四字四音-华藏净宗-悟道法师",
+      "en": "Amitabha Buddha - 4-character, 4-tone - Hwa Dzan Pure Land - Ven. Wu Dao"
+    },
+    "artists": {
+      "zh-Hant": "悟道法師",
+      "zh-Hans": "悟道法师",
+      "en": "Ven. Wu Dao"
+    }
+  },
+  {
+    "id": 1,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字四音配樂-華藏淨宗.ogg",
+    "watchFile": "song_1.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字四音配樂-華藏淨宗",
+      "zh-Hans": "阿弥陀佛-四字四音配乐-华藏净宗",
+      "en": "Amitabha Buddha - 4-character, 4-tone with music - Hwa Dzan Pure Land"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 2,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字四音-引磬慢板.ogg",
+    "watchFile": "song_2.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字四音-引磬慢板",
+      "zh-Hans": "阿弥陀佛-四字四音-引磬慢板",
+      "en": "Amitabha Buddha - 4-character, 4-tone - slow, with hand bell"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 3,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字四音-女眾慢版.ogg",
+    "watchFile": "song_3.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字四音-女眾慢版",
+      "zh-Hans": "阿弥陀佛-四字四音-女众慢版",
+      "en": "Amitabha Buddha - 4-character, 4-tone - female voices, slow"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 4,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字四音-女眾快版-靈巖山寺.ogg",
+    "watchFile": "song_4.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字四音-女眾快版-靈巖山寺",
+      "zh-Hans": "阿弥陀佛-四字四音-女众快版-灵岩山寺",
+      "en": "Amitabha Buddha - 4-character, 4-tone - female voices, fast - Ling Yen Mountain Temple"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 5,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字中速-淨空法師.ogg",
+    "watchFile": "song_5.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字中速-淨空法師",
+      "zh-Hans": "阿弥陀佛-四字中速-净空法师",
+      "en": "Amitabha Buddha - 4-character, medium - Ven. Master Chin Kung"
+    },
+    "artists": {
+      "zh-Hant": "淨空法師",
+      "zh-Hans": "净空法师",
+      "en": "Ven. Master Chin Kung"
+    }
+  },
+  {
+    "id": 6,
+    "sourceAsset": "assets/audio/阿彌陀佛-四字快速-淨空法師.ogg",
+    "watchFile": "song_6.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-四字快速-淨空法師",
+      "zh-Hans": "阿弥陀佛-四字快速-净空法师",
+      "en": "Amitabha Buddha - 4-character, fast - Ven. Master Chin Kung"
+    },
+    "artists": {
+      "zh-Hant": "淨空法師",
+      "zh-Hans": "净空法师",
+      "en": "Ven. Master Chin Kung"
+    }
+  },
+  {
+    "id": 7,
+    "sourceAsset": "assets/audio/阿彌陀佛-純人聲慢版-淨空法師.ogg",
+    "watchFile": "song_7.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-純人聲慢版-淨空法師",
+      "zh-Hans": "阿弥陀佛-纯人声慢版-净空法师",
+      "en": "Amitabha Buddha - voice only, slow - Ven. Master Chin Kung"
+    },
+    "artists": {
+      "zh-Hant": "淨空法師",
+      "zh-Hans": "净空法师",
+      "en": "Ven. Master Chin Kung"
+    }
+  },
+  {
+    "id": 8,
+    "sourceAsset": "assets/audio/阿彌陀佛-地鐘念佛慢版-悟行法師.ogg",
+    "watchFile": "song_8.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-地鐘念佛慢版-悟行法師",
+      "zh-Hans": "阿弥陀佛-地钟念佛慢版-悟行法师",
+      "en": "Amitabha Buddha - earth-bell recitation, slow - Ven. Wu Xing"
+    },
+    "artists": {
+      "zh-Hant": "悟行法師",
+      "zh-Hans": "悟行法师",
+      "en": "Ven. Wu Xing"
+    }
+  },
+  {
+    "id": 31,
+    "sourceAsset": "assets/audio/阿彌陀佛-地鐘念佛快版-悟行法師.ogg",
+    "watchFile": "song_31.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-地鐘念佛快版-悟行法師",
+      "zh-Hans": "阿弥陀佛-地钟念佛快版-悟行法师",
+      "en": "Amitabha Buddha - earth-bell recitation, fast - Ven. Wu Xing"
+    },
+    "artists": {
+      "zh-Hant": "悟行法師",
+      "zh-Hans": "悟行法师",
+      "en": "Ven. Wu Xing"
+    }
+  },
+  {
+    "id": 32,
+    "sourceAsset": "assets/audio/阿彌陀佛-地鐘念佛急速-悟行法師.ogg",
+    "watchFile": "song_32.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-地鐘念佛急速-悟行法師",
+      "zh-Hans": "阿弥陀佛-地钟念佛急速-悟行法师",
+      "en": "Amitabha Buddha - earth-bell recitation, very fast - Ven. Wu Xing"
+    },
+    "artists": {
+      "zh-Hant": "悟行法師",
+      "zh-Hans": "悟行法师",
+      "en": "Ven. Wu Xing"
+    }
+  },
+  {
+    "id": 39,
+    "sourceAsset": "assets/audio/阿彌陀佛-地鐘念佛-陳有宏.ogg",
+    "watchFile": "song_39.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-地鐘念佛-陳有宏",
+      "zh-Hans": "阿弥陀佛-地钟念佛-陈有宏",
+      "en": "Amitabha Buddha - earth-bell recitation - Chen You-hong"
+    },
+    "artists": {
+      "zh-Hant": "陳有宏",
+      "zh-Hans": "陈有宏",
+      "en": "Chen You-hong"
+    }
+  },
+  {
+    "id": 40,
+    "sourceAsset": "assets/audio/阿彌陀佛-地鐘念佛-和安宮.ogg",
+    "watchFile": "song_40.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-地鐘念佛-和安宮",
+      "zh-Hans": "阿弥陀佛-地钟念佛-和安宫",
+      "en": "Amitabha Buddha - earth-bell recitation - He'an Temple"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 35,
+    "sourceAsset": "assets/audio/阿彌陀佛-低音鐘鼓-梵境.ogg",
+    "watchFile": "song_35.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-低音鐘鼓-梵境",
+      "zh-Hans": "阿弥陀佛-低音钟鼓-梵境",
+      "en": "Amitabha Buddha - Deep Bell & Drum - Mantra Realm"
+    },
+    "artists": {
+      "zh-Hant": "梵境 MANTRA REALM",
+      "zh-Hans": "梵境 MANTRA REALM",
+      "en": "Mantra Realm"
+    }
+  },
+  {
+    "id": 9,
+    "sourceAsset": "assets/audio/阿彌陀佛-唱誦-佛光山.ogg",
+    "watchFile": "song_9.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-唱誦-佛光山",
+      "zh-Hans": "阿弥陀佛-唱诵-佛光山",
+      "en": "Amitabha Buddha - chant - Fo Guang Shan"
+    },
+    "artists": {
+      "zh-Hant": "佛光山",
+      "zh-Hans": "佛光山",
+      "en": "Fo Guang Shan"
+    }
+  },
+  {
+    "id": 10,
+    "sourceAsset": "assets/audio/阿彌陀佛-十念法.ogg",
+    "watchFile": "song_10.m4a",
+    "titles": {
+      "zh-Hant": "阿彌陀佛-十念法",
+      "zh-Hans": "阿弥陀佛-十念法",
+      "en": "Amitabha Buddha - Ten Recitations method"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 11,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-思鄉佛號-祥林精舍-開松法師.ogg",
+    "watchFile": "song_11.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-思鄉佛號-祥林精舍-開松法師",
+      "zh-Hans": "南无阿弥陀佛-思乡佛号-祥林精舍-开松法师",
+      "en": "Namo Amitabha Buddha - Longing for Home - Xianglin Vihara - Ven. Kai Song"
+    },
+    "artists": {
+      "zh-Hant": "開松法師",
+      "zh-Hans": "开松法师",
+      "en": "Ven. Kai Song"
+    }
+  },
+  {
+    "id": 12,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字四音-歸鄉佛號.ogg",
+    "watchFile": "song_12.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字四音-歸鄉佛號",
+      "zh-Hans": "南无阿弥陀佛-六字四音-归乡佛号",
+      "en": "Namo Amitabha Buddha - 6-character, 4-tone - Returning Home"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 13,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字四音-華樂版.ogg",
+    "watchFile": "song_13.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字四音-華樂版",
+      "zh-Hans": "南无阿弥陀佛-六字四音-华乐版",
+      "en": "Namo Amitabha Buddha - 6-character, 4-tone - Chinese orchestral"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 14,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字二音-慢速-靈巖山寺.ogg",
+    "watchFile": "song_14.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字二音-慢速-靈巖山寺",
+      "zh-Hans": "南无阿弥陀佛-六字二音-慢速-灵岩山寺",
+      "en": "Namo Amitabha Buddha - 6-character, 2-tone, slow - Ling Yen Mountain Temple"
+    },
+    "artists": {
+      "zh-Hant": "靈巖山寺",
+      "zh-Hans": "灵岩山寺",
+      "en": "Ling Yen Mountain Temple"
+    }
+  },
+  {
+    "id": 15,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字唱誦慢速-印光大師版.ogg",
+    "watchFile": "song_15.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字唱誦慢速-印光大師版",
+      "zh-Hans": "南无阿弥陀佛-六字唱诵慢速-印光大师版",
+      "en": "Namo Amitabha Buddha - 6-character chant, slow - Great Master Yinguang style"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 16,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字唱誦中速-印光大師版.ogg",
+    "watchFile": "song_16.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字唱誦中速-印光大師版",
+      "zh-Hans": "南无阿弥陀佛-六字唱诵中速-印光大师版",
+      "en": "Namo Amitabha Buddha - 6-character chant, medium - Great Master Yinguang style"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 17,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-唱誦-佛光山.ogg",
+    "watchFile": "song_17.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-唱誦-佛光山",
+      "zh-Hans": "南无阿弥陀佛-唱诵-佛光山",
+      "en": "Namo Amitabha Buddha - chant - Fo Guang Shan"
+    },
+    "artists": {
+      "zh-Hant": "佛光山",
+      "zh-Hans": "佛光山",
+      "en": "Fo Guang Shan"
+    }
+  },
+  {
+    "id": 18,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字四字-男女對唱.ogg",
+    "watchFile": "song_18.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字四字-男女對唱",
+      "zh-Hans": "南无阿弥陀佛-六字四字-男女对唱",
+      "en": "Namo Amitabha Buddha - 6- and 4-character - male & female duet"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 19,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-呼吸五段配樂.ogg",
+    "watchFile": "song_19.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-呼吸五段配樂",
+      "zh-Hans": "南无阿弥陀佛-呼吸五段配乐",
+      "en": "Namo Amitabha Buddha - five-stage breathing, with music"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 33,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-佛光常照-念佛回家.ogg",
+    "watchFile": "song_33.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-佛光常照-念佛回家",
+      "zh-Hans": "南无阿弥陀佛-佛光常照-念佛回家",
+      "en": "Namo Amitabha Buddha - Light of the Buddha Shines Always - Homeward with Amitabha"
+    },
+    "artists": {
+      "zh-Hant": "念佛回家",
+      "zh-Hans": "念佛回家",
+      "en": "Homeward with Amitabha"
+    }
+  },
+  {
+    "id": 34,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-光明攝取-念佛回家.ogg",
+    "watchFile": "song_34.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-光明攝取-念佛回家",
+      "zh-Hans": "南无阿弥陀佛-光明摄取-念佛回家",
+      "en": "Namo Amitabha Buddha - Embraced by the Light - Homeward with Amitabha"
+    },
+    "artists": {
+      "zh-Hant": "念佛回家",
+      "zh-Hans": "念佛回家",
+      "en": "Homeward with Amitabha"
+    }
+  },
+  {
+    "id": 20,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-慢速念誦-淨宗法師.ogg",
+    "watchFile": "song_20.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-慢速念誦-淨宗法師",
+      "zh-Hans": "南无阿弥陀佛-慢速念诵-净宗法师",
+      "en": "Namo Amitabha Buddha - slow recitation - Ven. Jing Zong"
+    },
+    "artists": {
+      "zh-Hant": "淨宗法師",
+      "zh-Hans": "净宗法师",
+      "en": "Ven. Jing Zong"
+    }
+  },
+  {
+    "id": 21,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-台語慢速-陳有宏.ogg",
+    "watchFile": "song_21.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-台語慢速-陳有宏",
+      "zh-Hans": "南无阿弥陀佛-台语慢速-陈有宏",
+      "en": "Namo Amitabha Buddha - Taiwanese, slow - Chen You-hong"
+    },
+    "artists": {
+      "zh-Hant": "陳有宏",
+      "zh-Hans": "陈有宏",
+      "en": "Chen You-hong"
+    }
+  },
+  {
+    "id": 37,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六字持名-陳有宏.ogg",
+    "watchFile": "song_37.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六字持名-陳有宏",
+      "zh-Hans": "南无阿弥陀佛-六字持名-陈有宏",
+      "en": "Namo Amitabha Buddha - 6-character recitation - Chen You-hong"
+    },
+    "artists": {
+      "zh-Hant": "陳有宏",
+      "zh-Hans": "陈有宏",
+      "en": "Chen You-hong"
+    }
+  },
+  {
+    "id": 36,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-拜願唱誦-陳有宏.ogg",
+    "watchFile": "song_36.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-拜願唱誦-陳有宏",
+      "zh-Hans": "南无阿弥陀佛-拜愿唱诵-陈有宏",
+      "en": "Namo Amitabha Buddha - Prostration & Vows - Chen You-hong"
+    },
+    "artists": {
+      "zh-Hant": "陳有宏",
+      "zh-Hans": "陈有宏",
+      "en": "Chen You-hong"
+    }
+  },
+  {
+    "id": 22,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-夏蓮居老居士.ogg",
+    "watchFile": "song_22.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-夏蓮居老居士",
+      "zh-Hans": "南无阿弥陀佛-夏莲居老居士",
+      "en": "Namo Amitabha Buddha - Elder Upasaka Xia Lianju"
+    },
+    "artists": {
+      "zh-Hant": "夏蓮居老居士",
+      "zh-Hans": "夏莲居老居士",
+      "en": "Elder Upasaka Xia Lianju"
+    }
+  },
+  {
+    "id": 23,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-六度彌陀-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_23.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-六度彌陀-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无阿弥陀佛-六度弥陀-灵岩梵呗-沙弥师父",
+      "en": "Namo Amitabha Buddha - Six Paramitas - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "沙彌師父",
+      "zh-Hans": "沙弥师父",
+      "en": "Novice Monk"
+    }
+  },
+  {
+    "id": 24,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-懷念恩師-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_24.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-懷念恩師-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无阿弥陀佛-怀念恩师-灵岩梵呗-沙弥师父",
+      "en": "Namo Amitabha Buddha - Remembering Our Teacher - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "沙彌師父",
+      "zh-Hans": "沙弥师父",
+      "en": "Novice Monk"
+    }
+  },
+  {
+    "id": 25,
+    "sourceAsset": "assets/audio/南無阿彌陀佛-朝山聖號-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_25.m4a",
+    "titles": {
+      "zh-Hant": "南無阿彌陀佛-朝山聖號-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无阿弥陀佛-朝山圣号-灵岩梵呗-沙弥师父",
+      "en": "Namo Amitabha Buddha - Pilgrimage chant - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "沙彌師父",
+      "zh-Hans": "沙弥师父",
+      "en": "Novice Monk"
+    }
+  },
+  {
+    "id": 38,
+    "sourceAsset": "assets/audio/南無本師釋迦牟尼佛-拜願唱誦-陳有宏.ogg",
+    "watchFile": "song_38.m4a",
+    "titles": {
+      "zh-Hant": "南無本師釋迦牟尼佛-拜願唱誦-陳有宏",
+      "zh-Hans": "南无本师释迦牟尼佛-拜愿唱诵-陈有宏",
+      "en": "Namo Shakyamuni Buddha - Prostration & Vows - Chen You-hong"
+    },
+    "artists": {
+      "zh-Hant": "陳有宏",
+      "zh-Hans": "陈有宏",
+      "en": "Chen You-hong"
+    }
+  },
+  {
+    "id": 26,
+    "sourceAsset": "assets/audio/南無釋迦牟尼佛-朝山聖號-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_26.m4a",
+    "titles": {
+      "zh-Hant": "南無釋迦牟尼佛-朝山聖號-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无释迦牟尼佛-朝山圣号-灵岩梵呗-沙弥师父",
+      "en": "Namo Shakyamuni Buddha - Pilgrimage chant - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "沙彌師父",
+      "zh-Hans": "沙弥师父",
+      "en": "Novice Monk"
+    }
+  },
+  {
+    "id": 27,
+    "sourceAsset": "assets/audio/南無地藏王菩薩-朝山聖號-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_27.m4a",
+    "titles": {
+      "zh-Hant": "南無地藏王菩薩-朝山聖號-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无地藏王菩萨-朝山圣号-灵岩梵呗-沙弥师父",
+      "en": "Namo Ksitigarbha Bodhisattva - Pilgrimage chant - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "靈巖梵唄",
+      "zh-Hans": "灵岩梵呗",
+      "en": "Ling Yen Chant"
+    }
+  },
+  {
+    "id": 28,
+    "sourceAsset": "assets/audio/南無觀世音菩薩-朝山聖號-靈巖梵唄-沙彌師父.ogg",
+    "watchFile": "song_28.m4a",
+    "titles": {
+      "zh-Hant": "南無觀世音菩薩-朝山聖號-靈巖梵唄-沙彌師父",
+      "zh-Hans": "南无观世音菩萨-朝山圣号-灵岩梵呗-沙弥师父",
+      "en": "Namo Avalokiteshvara Bodhisattva - Pilgrimage chant - Ling Yen Chant - Novice Monk"
+    },
+    "artists": {
+      "zh-Hant": "靈巖梵唄",
+      "zh-Hans": "灵岩梵呗",
+      "en": "Ling Yen Chant"
+    }
+  },
+  {
+    "id": 29,
+    "sourceAsset": "assets/audio/南無觀世音菩薩-七字五音-莊嚴樂曲.ogg",
+    "watchFile": "song_29.m4a",
+    "titles": {
+      "zh-Hant": "南無觀世音菩薩-七字五音-莊嚴樂曲",
+      "zh-Hans": "南无观世音菩萨-七字五音-庄严乐曲",
+      "en": "Namo Avalokiteshvara Bodhisattva - 7-character, 5-tone - solemn music"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  },
+  {
+    "id": 30,
+    "sourceAsset": "assets/audio/六字大明咒-女聲唱誦.ogg",
+    "watchFile": "song_30.m4a",
+    "titles": {
+      "zh-Hant": "六字大明咒-女聲唱誦",
+      "zh-Hans": "六字大明咒-女声唱诵",
+      "en": "Six-Syllable Mantra (Om Mani Padme Hum) - female voice"
+    },
+    "artists": {
+      "zh-Hant": "三寶弟子",
+      "zh-Hans": "三宝弟子",
+      "en": "Disciple of the Triple Gem"
+    }
+  }
+]

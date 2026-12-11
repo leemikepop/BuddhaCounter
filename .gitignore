@@ -53,4 +53,7 @@ assets/raw/
 tool/screenshots/fonts/
 build/screenshots/
 
+# Apple Watch 建置期轉檔產生的音檔 (由 tools/prepare_watch_audio.sh 產生)
+ios/BuddhaCounterWatch/BundledAudio/*.m4a
+
 *.code-workspace

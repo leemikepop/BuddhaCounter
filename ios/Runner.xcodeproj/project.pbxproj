@@ -15,6 +15,18 @@
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		1A10C0DE2F00000100000006 /* ChantLoopPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A10C0DE2F00000100000007 /* ChantLoopPlayer.swift */; };
+		1A10C0DE2F00000100000008 /* WatchSyncBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A10C0DE2F00000100000009 /* WatchSyncBridge.swift */; };
+		BC0200112E00000100000001 /* BuddhaCounterWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200012E00000100000001 /* BuddhaCounterWatchApp.swift */; };
+		BC0200122E00000100000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200022E00000100000001 /* ContentView.swift */; };
+		BC0200132E00000100000001 /* WatchCounterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200032E00000100000001 /* WatchCounterStore.swift */; };
+		BC0200142E00000100000001 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200042E00000100000001 /* WatchSessionManager.swift */; };
+		BC0200152E00000100000001 /* WatchChantPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200052E00000100000001 /* WatchChantPlayer.swift */; };
+		BC0200162E00000100000001 /* WatchStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200062E00000100000001 /* WatchStrings.swift */; };
+		BC0200172E00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC0200082E00000100000001 /* Assets.xcassets */; };
+		BC0200182E00000100000001 /* chant_catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = BC0200092E00000100000001 /* chant_catalog.json */; };
+		BC0200192E00000100000001 /* BundledAudio in Resources */ = {isa = PBXBuildFile; fileRef = BC02000A2E00000100000001 /* BundledAudio */; };
+		BC02001A2E00000100000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BC02000E2E00000100000001 /* InfoPlist.strings */; };
+		BC02001B2E00000100000001 /* BuddhaCounterWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = BC02000F2E00000100000001 /* BuddhaCounterWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
@@ -29,6 +41,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = BC0100502E00000100000001;
 			remoteInfo = BuddhaCounterWidgetExtension;
+		};
+		BC0200302E00000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC0200502E00000100000001;
+			remoteInfo = BuddhaCounterWatch;
 		};
 		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -49,6 +68,17 @@
 				BC0100122E00000100000001 /* BuddhaCounterWidgetExtension.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC0200202E00000100000001 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				BC02001B2E00000100000001 /* BuddhaCounterWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		9705A1C41CF9048500538489 /* Embed Frameworks */ = {
@@ -80,6 +110,21 @@
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		1A10C0DE2F00000100000007 /* ChantLoopPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChantLoopPlayer.swift; sourceTree = "<group>"; };
+		1A10C0DE2F00000100000009 /* WatchSyncBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncBridge.swift; sourceTree = "<group>"; };
+		BC0200012E00000100000001 /* BuddhaCounterWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddhaCounterWatchApp.swift; sourceTree = "<group>"; };
+		BC0200022E00000100000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BC0200032E00000100000001 /* WatchCounterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCounterStore.swift; sourceTree = "<group>"; };
+		BC0200042E00000100000001 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
+		BC0200052E00000100000001 /* WatchChantPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChantPlayer.swift; sourceTree = "<group>"; };
+		BC0200062E00000100000001 /* WatchStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStrings.swift; sourceTree = "<group>"; };
+		BC0200072E00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BC0200082E00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BC0200092E00000100000001 /* chant_catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = chant_catalog.json; sourceTree = "<group>"; };
+		BC02000A2E00000100000001 /* BundledAudio */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BundledAudio; sourceTree = "<group>"; };
+		BC02000B2E00000100000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BC02000C2E00000100000001 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		BC02000D2E00000100000001 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		BC02000F2E00000100000001 /* BuddhaCounterWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BuddhaCounterWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
@@ -94,6 +139,13 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		BC0100422E00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC0200422E00000100000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -119,6 +171,24 @@
 				BC0100032E00000100000001 /* BuddhaCounterWidgetExtension.entitlements */,
 			);
 			path = BuddhaCounterWidgetExtension;
+			sourceTree = "<group>";
+		};
+		BC0200702E00000100000001 /* BuddhaCounterWatch */ = {
+			isa = PBXGroup;
+			children = (
+				BC0200012E00000100000001 /* BuddhaCounterWatchApp.swift */,
+				BC0200022E00000100000001 /* ContentView.swift */,
+				BC0200032E00000100000001 /* WatchCounterStore.swift */,
+				BC0200042E00000100000001 /* WatchSessionManager.swift */,
+				BC0200052E00000100000001 /* WatchChantPlayer.swift */,
+				BC0200062E00000100000001 /* WatchStrings.swift */,
+				BC0200072E00000100000001 /* Info.plist */,
+				BC02000E2E00000100000001 /* InfoPlist.strings */,
+				BC0200082E00000100000001 /* Assets.xcassets */,
+				BC0200092E00000100000001 /* chant_catalog.json */,
+				BC02000A2E00000100000001 /* BundledAudio */,
+			);
+			path = BuddhaCounterWatch;
 			sourceTree = "<group>";
 		};
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
@@ -147,6 +217,7 @@
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				BC0100702E00000100000001 /* BuddhaCounterWidgetExtension */,
+				BC0200702E00000100000001 /* BuddhaCounterWatch */,
 				97C146EF1CF9000F007C117D /* Products */,
 				331C8082294A63A400263BE5 /* RunnerTests */,
 			);
@@ -158,6 +229,7 @@
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 				BC0100052E00000100000001 /* BuddhaCounterWidgetExtension.appex */,
+				BC02000F2E00000100000001 /* BuddhaCounterWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -176,6 +248,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				1A10C0DE2F00000100000007 /* ChantLoopPlayer.swift */,
+				1A10C0DE2F00000100000009 /* WatchSyncBridge.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
@@ -211,12 +284,14 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				BC0100202E00000100000001 /* Embed App Extensions */,
+				BC0200202E00000100000001 /* Embed Watch Content */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				BC0100312E00000100000001 /* PBXTargetDependency */,
+				BC0200312E00000100000001 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -243,6 +318,23 @@
 			productReference = BC0100052E00000100000001 /* BuddhaCounterWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		BC0200502E00000100000001 /* BuddhaCounterWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC0200602E00000100000001 /* Build configuration list for PBXNativeTarget "BuddhaCounterWatch" */;
+			buildPhases = (
+				BC0200412E00000100000001 /* Sources */,
+				BC0200422E00000100000001 /* Frameworks */,
+				BC0200432E00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BuddhaCounterWatch;
+			productName = BuddhaCounterWatch;
+			productReference = BC02000F2E00000100000001 /* BuddhaCounterWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -268,6 +360,11 @@
 						CreatedOnToolsVersion = 15.0;
 						DevelopmentTeam = BU6AS7C7A8;
 					};
+					BC0200502E00000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+						DevelopmentTeam = BU6AS7C7A8;
+						ProvisioningStyle = Manual;
+					};
 				};
 			};
 			buildConfigurationList = 97C146E91CF9000F007C117D /* Build configuration list for PBXProject "Runner" */;
@@ -291,6 +388,7 @@
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				BC0100502E00000100000001 /* BuddhaCounterWidgetExtension */,
+				BC0200502E00000100000001 /* BuddhaCounterWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -300,6 +398,17 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC0200432E00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC0200172E00000100000001 /* Assets.xcassets in Resources */,
+				BC0200182E00000100000001 /* chant_catalog.json in Resources */,
+				BC0200192E00000100000001 /* BundledAudio in Resources */,
+				BC02001A2E00000100000001 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -367,6 +476,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BC0200412E00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC0200112E00000100000001 /* BuddhaCounterWatchApp.swift in Sources */,
+				BC0200122E00000100000001 /* ContentView.swift in Sources */,
+				BC0200132E00000100000001 /* WatchCounterStore.swift in Sources */,
+				BC0200142E00000100000001 /* WatchSessionManager.swift in Sources */,
+				BC0200152E00000100000001 /* WatchChantPlayer.swift in Sources */,
+				BC0200162E00000100000001 /* WatchStrings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		331C807D294A63A400263BE5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -383,6 +505,7 @@
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 				1A10C0DE2F00000100000006 /* ChantLoopPlayer.swift in Sources */,
+				1A10C0DE2F00000100000008 /* WatchSyncBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +516,11 @@
 			isa = PBXTargetDependency;
 			target = BC0100502E00000100000001 /* BuddhaCounterWidgetExtension */;
 			targetProxy = BC0100302E00000100000001 /* PBXContainerItemProxy */;
+		};
+		BC0200312E00000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC0200502E00000100000001 /* BuddhaCounterWatch */;
+			targetProxy = BC0200302E00000100000001 /* PBXContainerItemProxy */;
 		};
 		331C8086294A63A400263BE5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -424,6 +552,16 @@
 				1A10C0DE2F00000100000003 /* en */,
 				1A10C0DE2F00000100000004 /* zh-Hant */,
 				1A10C0DE2F00000100000005 /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		BC02000E2E00000100000001 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BC02000B2E00000100000001 /* en */,
+				BC02000C2E00000100000001 /* zh-Hant */,
+				BC02000D2E00000100000001 /* zh-Hans */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -816,6 +954,109 @@
 			};
 			name = Profile;
 		};
+		BC0200612E00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = BU6AS7C7A8;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BuddhaCounterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.CountApp.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = CountApp_Watch_AppStore;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		BC0200622E00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = BU6AS7C7A8;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BuddhaCounterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.CountApp.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = CountApp_Watch_AppStore;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Release;
+		};
+		BC0200632E00000100000001 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = BU6AS7C7A8;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BuddhaCounterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.CountApp.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = CountApp_Watch_AppStore;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Profile;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -825,6 +1066,16 @@
 				BC0100612E00000100000001 /* Debug */,
 				BC0100622E00000100000001 /* Release */,
 				BC0100632E00000100000001 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC0200602E00000100000001 /* Build configuration list for PBXNativeTarget "BuddhaCounterWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC0200612E00000100000001 /* Debug */,
+				BC0200622E00000100000001 /* Release */,
+				BC0200632E00000100000001 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

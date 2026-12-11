@@ -4,6 +4,7 @@ import '../../core/services/audio_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/practice_record_service.dart';
 import '../../core/services/storage_service.dart';
+import '../../core/services/watch_sync_service.dart';
 import '../../l10n/l10n.dart';
 
 /// App 語言：依使用者偏好 ([AppLanguage]) 與手機語言解析出實際使用的 [locale]。
@@ -16,11 +17,13 @@ class LocaleController extends ChangeNotifier {
     required PracticeRecordService records,
     required NotificationService notifications,
     required AudioService audio,
+    WatchSyncService? watchSync,
     List<Locale>? deviceLocales,
   })  : _storage = storage,
         _records = records,
         _notifications = notifications,
         _audio = audio,
+        _watchSync = watchSync,
         _appLanguage = storage.getAppLanguage(),
         _deviceLocales = List.unmodifiable(deviceLocales ??
             WidgetsBinding.instance.platformDispatcher.locales) {
@@ -32,6 +35,7 @@ class LocaleController extends ChangeNotifier {
   final PracticeRecordService _records;
   final NotificationService _notifications;
   final AudioService _audio;
+  final WatchSyncService? _watchSync;
 
   AppLanguage _appLanguage;
   AppLanguage get appLanguage => _appLanguage;
@@ -72,6 +76,7 @@ class LocaleController extends ChangeNotifier {
     ChantConstants.applyLocale(_locale);
     _records.locale = _locale;
     _notifications.locale = _locale;
+    _watchSync?.locale = _locale;
     _audio.handler.refreshMediaItems(lookupAppLocalizations(_locale));
   }
 }

@@ -61,11 +61,13 @@ class _BuddhaCounterAppState extends State<BuddhaCounterApp>
       case AppLifecycleState.resumed:
         practice.checkDateRollover();
         practice.refreshWidgetData();
+        unawaited(practice.syncFromWatch());
       case AppLifecycleState.paused:
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:
-        // 退到背景前把最新計數推送到桌面小工具
+        // 退到背景前把最新計數推送到桌面小工具與 Apple Watch
         practice.flushWidgetSync();
+        unawaited(practice.flushWatchSync());
       case AppLifecycleState.detached:
         break;
     }
