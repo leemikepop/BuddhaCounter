@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:buddha_counter/app/app_controllers.dart';
 import 'package:buddha_counter/app/buddha_counter_app.dart';
+import 'package:buddha_counter/core/constants/chant_songs.dart';
 import 'package:buddha_counter/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,7 +62,8 @@ const posterDevices = [
 ];
 
 /// 每張宣傳圖的標題 / 副標 (繁中、簡中、英文)
-const _captions = <String, Map<String, (String, String)>>{
+final _songCount = ChantConstants.defaultSongs.length;
+final _captions = <String, Map<String, (String, String)>>{
   '01_manual': {
     'zh_Hant': ('設定目標點擊計數', '念一聲、拜一拜，點一下'),
     'zh_Hans': ('设定目标点击计数', '念一声、拜一拜，点一下'),
@@ -73,10 +75,10 @@ const _captions = <String, Map<String, (String, String)>>{
     'en': ('Counts Along with the Chant', '+1 for every line of the chant'),
   },
   '03_songs': {
-    'zh_Hant': ('31 首佛曲', '彌陀、觀音、地藏聖號與六字大明咒'),
-    'zh_Hans': ('31 首佛曲', '弥陀、观音、地藏圣号与六字大明咒'),
+    'zh_Hant': ('$_songCount 首佛曲', '彌陀、觀音、地藏聖號與六字大明咒'),
+    'zh_Hans': ('$_songCount 首佛曲', '弥陀、观音、地藏圣号与六字大明咒'),
     'en': (
-      '31 Buddhist Chants',
+      '$_songCount Buddhist Chants',
       'Amitabha, Avalokiteshvara, Ksitigarbha and more'
     ),
   },
