@@ -23,10 +23,12 @@ struct WatchChantSong: Codable, Identifiable, Equatable {
 /// Apple Watch 獨立離線佛曲播放器。
 ///
 /// - 全部 41 首佛曲已打包於 App Bundle 的 `BundledAudio/song_<id>.m4a`，完全不依賴 iPhone 連線。
-/// - 單曲循環使用 `AVQueuePlayer + AVPlayerLooper` 原生無縫循環（若失敗自動降級為原生 seek 歸零）。
+/// - watchOS 不提供 `AVPlayerLooper`，改用針對本機音檔最佳化的 `AVAudioPlayer`：
+///   單曲循環設 `numberOfLoops = -1` 由 CoreAudio 原生硬體無縫循環，列表循環設 `0` 並在
+///   `audioPlayerDidFinishPlaying` 自動銜接下一首。
 /// - 使用 `AVAudioSession (.playback, policy: .longFormAudio)` + `UIBackgroundModes: audio`
 ///   支援放下手腕背景播放，並對接 `MPNowPlayingInfoCenter` 與 `MPRemoteCommandCenter`。
-final class WatchChantPlayer: ObservableObject {
+final class WatchChantPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
   private enum Keys {
     static let lastSongId = "watch_last_song_id_v1"
     static let loopSingle = "watch_loop_single_v1"
@@ -39,19 +41,15 @@ final class WatchChantPlayer: ObservableObject {
   @Published private(set) var lastErrorMessage: String?
 
   private let defaults = UserDefaults.standard
-  private let player = AVQueuePlayer()
-  private var asset: AVURLAsset?
-  private var looper: AVPlayerLooper?
-  private var looperStatusObservation: NSKeyValueObservation?
-  private var endObserver: NSObjectProtocol?
+  private var audioPlayer: AVAudioPlayer?
   private var interruptionObserver: NSObjectProtocol?
   private var routeChangeObserver: NSObjectProtocol?
-  private var looperUnavailable = false
   private var activeLang: WatchLang = WatchLang.resolve(syncedCode: nil)
   private var loadGeneration: Int = 0
   private var sessionConfigured = false
 
-  init() {
+  override init() {
+    super.init()
     self.songs = Self.loadCatalog()
     if defaults.object(forKey: Keys.loopSingle) != nil {
       self.loopSingle = defaults.bool(forKey: Keys.loopSingle)
@@ -71,7 +69,8 @@ final class WatchChantPlayer: ObservableObject {
   }
 
   deinit {
-    teardownPlayerItems()
+    audioPlayer?.stop()
+    audioPlayer?.delegate = nil
     if let observer = interruptionObserver {
       NotificationCenter.default.removeObserver(observer)
     }
@@ -111,8 +110,9 @@ final class WatchChantPlayer: ObservableObject {
     if autoPlay {
       loadAndPlay(song: song)
     } else {
-      teardownPlayerItems()
-      asset = nil
+      audioPlayer?.stop()
+      audioPlayer?.delegate = nil
+      audioPlayer = nil
       isPlaying = false
       updateNowPlayingInfo()
     }
@@ -133,27 +133,19 @@ final class WatchChantPlayer: ObservableObject {
   func toggleLoopMode() {
     loopSingle.toggle()
     defaults.set(loopSingle, forKey: Keys.loopSingle)
+    audioPlayer?.numberOfLoops = loopSingle ? -1 : 0
     WKInterfaceDevice.current().play(.click)
-
-    guard asset != nil, player.currentItem != nil else { return }
-    if looperUnavailable { return }
-    let wasPlaying = isPlaying
-    let position = player.currentItem?.currentTime() ?? .zero
-    buildQueue(startAt: position)
-    if wasPlaying {
-      player.playImmediately(atRate: 1.0)
-    }
   }
 
   func pause() {
-    player.pause()
+    audioPlayer?.pause()
     isPlaying = false
     updateNowPlayingInfo()
   }
 
   func playCurrent() {
     guard let song = currentSong else { return }
-    if asset != nil && player.currentItem != nil {
+    if audioPlayer != nil {
       activateSessionAndStart()
     } else {
       loadAndPlay(song: song)
@@ -163,9 +155,9 @@ final class WatchChantPlayer: ObservableObject {
   // MARK: - Internal Playback Engine
 
   private func loadAndPlay(song: WatchChantSong) {
-    player.pause()
-    teardownPlayerItems()
-    looperUnavailable = false
+    audioPlayer?.stop()
+    audioPlayer?.delegate = nil
+    audioPlayer = nil
     lastErrorMessage = nil
 
     guard let url = Self.resolveAudioURL(for: song) else {
@@ -175,31 +167,22 @@ final class WatchChantPlayer: ObservableObject {
       return
     }
 
-    loadGeneration += 1
-    let gen = loadGeneration
-    let newAsset = AVURLAsset(url: url)
-    asset = newAsset
-
-    newAsset.loadValuesAsynchronously(forKeys: ["duration", "playable"]) { [weak self] in
-      DispatchQueue.main.async {
-        guard let self = self, self.loadGeneration == gen, self.asset === newAsset else {
-          return
-        }
-        var error: NSError?
-        let status = newAsset.statusOfValue(forKey: "duration", error: &error)
-        guard status == .loaded else {
-          self.isPlaying = false
-          self.lastErrorMessage = WatchStrings(lang: self.activeLang).noAudioFound
-          NSLog(
-            "WatchChantPlayer: load failed (%@): %@",
-            song.watchFile,
-            error?.localizedDescription ?? "unknown"
-          )
-          return
-        }
-        self.buildQueue(startAt: .zero)
-        self.activateSessionAndStart()
-      }
+    do {
+      let player = try AVAudioPlayer(contentsOf: url)
+      player.delegate = self
+      player.numberOfLoops = loopSingle ? -1 : 0
+      player.prepareToPlay()
+      audioPlayer = player
+      loadGeneration += 1
+      activateSessionAndStart()
+    } catch {
+      isPlaying = false
+      lastErrorMessage = WatchStrings(lang: activeLang).noAudioFound
+      NSLog(
+        "WatchChantPlayer: failed to init AVAudioPlayer (%@): %@",
+        song.watchFile,
+        error.localizedDescription
+      )
     }
   }
 
@@ -221,86 +204,31 @@ final class WatchChantPlayer: ObservableObject {
         if let error = error {
           NSLog("WatchChantPlayer: session activate failed: %@", error.localizedDescription)
         }
-        guard success else {
+        guard success, let player = self.audioPlayer else {
           self.isPlaying = false
           self.updateNowPlayingInfo()
           return
         }
-        self.player.playImmediately(atRate: 1.0)
-        self.isPlaying = true
+        player.numberOfLoops = self.loopSingle ? -1 : 0
+        let started = player.play()
+        self.isPlaying = started
         self.updateNowPlayingInfo()
       }
     }
   }
 
-  private func buildQueue(startAt start: CMTime) {
-    teardownPlayerItems()
-    guard let asset = asset else { return }
-    let template = AVPlayerItem(asset: asset)
+  // MARK: - AVAudioPlayerDelegate
 
-    if loopSingle && !looperUnavailable {
-      player.actionAtItemEnd = .advance
-      let looper = AVPlayerLooper(player: player, templateItem: template)
-      self.looper = looper
-      looperStatusObservation = looper.observe(\.status, options: [.initial, .new]) {
-        [weak self] observed, _ in
-        if observed.status == .failed {
-          DispatchQueue.main.async {
-            self?.fallBackFromLooper(observed)
-          }
-        }
-      }
-    } else {
-      player.actionAtItemEnd = .pause
-      player.insert(template, after: nil)
-      endObserver = NotificationCenter.default.addObserver(
-        forName: .AVPlayerItemDidPlayToEndTime,
-        object: template,
-        queue: .main
-      ) { [weak self] _ in
-        self?.handleItemDidPlayToEnd()
+  func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    DispatchQueue.main.async { [weak self] in
+      guard let self = self, self.audioPlayer === player else { return }
+      if !self.loopSingle && flag {
+        self.playNext()
+      } else {
+        self.isPlaying = false
+        self.updateNowPlayingInfo()
       }
     }
-
-    if CMTimeCompare(start, .zero) > 0 {
-      player.seek(to: start, toleranceBefore: .zero, toleranceAfter: .zero)
-    }
-  }
-
-  private func fallBackFromLooper(_ failed: AVPlayerLooper) {
-    guard failed === looper else { return }
-    NSLog(
-      "WatchChantPlayer: AVPlayerLooper failed (%@), switching to seek fallback",
-      failed.error?.localizedDescription ?? "unknown"
-    )
-    let wasPlaying = isPlaying
-    let position = player.currentItem?.currentTime() ?? .zero
-    looperUnavailable = true
-    buildQueue(startAt: position)
-    if wasPlaying {
-      player.playImmediately(atRate: 1.0)
-    }
-  }
-
-  private func handleItemDidPlayToEnd() {
-    if loopSingle {
-      player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
-      player.playImmediately(atRate: 1.0)
-    } else {
-      playNext()
-    }
-  }
-
-  private func teardownPlayerItems() {
-    looperStatusObservation?.invalidate()
-    looperStatusObservation = nil
-    looper?.disableLooping()
-    looper = nil
-    if let observer = endObserver {
-      NotificationCenter.default.removeObserver(observer)
-      endObserver = nil
-    }
-    player.removeAllItems()
   }
 
   // MARK: - Now Playing & Remote Commands
@@ -347,16 +275,12 @@ final class WatchChantPlayer: ObservableObject {
       MPMediaItemPropertyAlbumTitle: WatchStrings(lang: activeLang).appTitle,
       MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
     ]
-    if let duration = asset?.duration, duration.isNumeric {
-      let sec = CMTimeGetSeconds(duration)
-      if sec.isFinite && sec > 0 {
-        info[MPMediaItemPropertyPlaybackDuration] = sec
+    if let player = audioPlayer {
+      if player.duration.isFinite && player.duration > 0 {
+        info[MPMediaItemPropertyPlaybackDuration] = player.duration
       }
-    }
-    if let elapsed = player.currentItem?.currentTime(), elapsed.isNumeric {
-      let sec = CMTimeGetSeconds(elapsed)
-      if sec.isFinite && sec >= 0 {
-        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = sec
+      if player.currentTime.isFinite && player.currentTime >= 0 {
+        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player.currentTime
       }
     }
     MPNowPlayingInfoCenter.default().nowPlayingInfo = info
