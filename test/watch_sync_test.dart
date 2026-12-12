@@ -63,12 +63,27 @@ void main() {
         'batchId': 'b-1',
         'dateKey': '2026-12-11',
         'delta': 108,
+        'autoDelta': 54,
         'timestamp': 1700000000000,
       });
       expect(valid, isNotNull);
       expect(valid!.batchId, 'b-1');
       expect(valid.parseDate(), DateTime(2026, 12, 11));
       expect(valid.delta, 108);
+      expect(valid.autoDelta, 54);
+      expect(valid.totalDelta, 162);
+
+      // 純自動計數批次（delta = 0, autoDelta > 0）亦為合法
+      final autoOnly = WatchCountBatch.fromMap({
+        'batchId': 'b-auto',
+        'dateKey': '2026-12-11',
+        'delta': 0,
+        'autoDelta': 21,
+        'timestamp': 1700000000001,
+      });
+      expect(autoOnly, isNotNull);
+      expect(autoOnly!.delta, 0);
+      expect(autoOnly.autoDelta, 21);
 
       expect(
         WatchCountBatch.fromMap({
@@ -91,6 +106,7 @@ void main() {
           'batchId': 'b-3',
           'dateKey': '2026-12-11',
           'delta': 0,
+          'autoDelta': 0,
         }),
         isNull,
       );
@@ -99,6 +115,7 @@ void main() {
           'batchId': 'b-4',
           'dateKey': '2026-12-11',
           'delta': -3,
+          'autoDelta': 10,
         }),
         isNull,
       );
@@ -133,7 +150,7 @@ void main() {
       expect(app.practice.count, 5);
       expect(app.practice.todayPracticeCount, 5);
 
-      // 收到 Apple Watch 離線跨日批次（昨天 30 聲 + 今天 108 聲）
+      // 收到 Apple Watch 離線跨日批次（昨天手動 30 聲 + 今天手動 108 聲與自動 20 聲）
       final added = await app.practice.applyWatchBatches(const [
         WatchCountBatch(
           batchId: 'batch-yesterday',
@@ -145,30 +162,32 @@ void main() {
           batchId: 'batch-today',
           dateKey: '2026-12-11',
           delta: 108,
+          autoDelta: 20,
           timestampMs: 2000,
         ),
       ]);
 
-      expect(added, 138);
-      // 手動計數器維持 5，不受手錶同步影響
+      expect(added, 158);
+      // 手機的手動與自動計數器皆不受手錶同步影響
       expect(app.practice.count, 5);
-      // 功課月曆紀錄各自精準累加
+      expect(app.practice.autoCount, 0);
+      // 功課月曆紀錄各自精準累加 manual 與 auto
       expect(
         app.practice.records.getCount(DateTime(2026, 12, 10)),
         30,
       );
-      expect(
-        app.practice.records.getCount(DateTime(2026, 12, 11)),
-        113,
-      );
-      expect(app.practice.todayPracticeCount, 113);
+      final todayRecord = app.practice.records.getRecord(DateTime(2026, 12, 11));
+      expect(todayRecord.manualCount, 113);
+      expect(todayRecord.autoCount, 20);
+      expect(todayRecord.totalCount, 133);
+      expect(app.practice.todayPracticeCount, 133);
       // 昨天與今天都有精進，連續天數應為 2
       expect(app.practice.streakDays, 2);
 
       // 驗證已回傳 ack 與最新快照給手錶
       expect(client.ackedCalls.last, ['batch-yesterday', 'batch-today']);
       final latestSnapshot = client.pushedSnapshots.last;
-      expect(latestSnapshot.todayCount, 113);
+      expect(latestSnapshot.todayCount, 133);
       expect(latestSnapshot.streakDays, 2);
       expect(latestSnapshot.dateKey, '2026-12-11');
       expect(latestSnapshot.languageCode, 'zh-Hant');
@@ -179,11 +198,12 @@ void main() {
           batchId: 'batch-today',
           dateKey: '2026-12-11',
           delta: 108,
+          autoDelta: 20,
           timestampMs: 2000,
         ),
       ]);
       expect(duplicateAdded, 0);
-      expect(app.practice.todayPracticeCount, 113);
+      expect(app.practice.todayPracticeCount, 133);
       expect(client.ackedCalls.last, ['batch-today']);
     });
 

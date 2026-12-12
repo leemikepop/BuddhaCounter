@@ -22,6 +22,7 @@
 		BC0200142E00000100000001 /* WatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200042E00000100000001 /* WatchSessionManager.swift */; };
 		BC0200152E00000100000001 /* WatchChantPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200052E00000100000001 /* WatchChantPlayer.swift */; };
 		BC0200162E00000100000001 /* WatchStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200062E00000100000001 /* WatchStrings.swift */; };
+		BC02001C2E00000100000001 /* WatchBeatTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC0200102E00000100000001 /* WatchBeatTracker.swift */; };
 		BC0200172E00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC0200082E00000100000001 /* Assets.xcassets */; };
 		BC0200182E00000100000001 /* chant_catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = BC0200092E00000100000001 /* chant_catalog.json */; };
 		BC0200192E00000100000001 /* BundledAudio in Resources */ = {isa = PBXBuildFile; fileRef = BC02000A2E00000100000001 /* BundledAudio */; };
@@ -117,6 +118,7 @@
 		BC0200042E00000100000001 /* WatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManager.swift; sourceTree = "<group>"; };
 		BC0200052E00000100000001 /* WatchChantPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChantPlayer.swift; sourceTree = "<group>"; };
 		BC0200062E00000100000001 /* WatchStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStrings.swift; sourceTree = "<group>"; };
+		BC0200102E00000100000001 /* WatchBeatTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBeatTracker.swift; sourceTree = "<group>"; };
 		BC0200072E00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BC0200082E00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC0200092E00000100000001 /* chant_catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = chant_catalog.json; sourceTree = "<group>"; };
@@ -181,6 +183,7 @@
 				BC0200032E00000100000001 /* WatchCounterStore.swift */,
 				BC0200042E00000100000001 /* WatchSessionManager.swift */,
 				BC0200052E00000100000001 /* WatchChantPlayer.swift */,
+				BC0200102E00000100000001 /* WatchBeatTracker.swift */,
 				BC0200062E00000100000001 /* WatchStrings.swift */,
 				BC0200072E00000100000001 /* Info.plist */,
 				BC02000E2E00000100000001 /* InfoPlist.strings */,
@@ -485,6 +488,7 @@
 				BC0200132E00000100000001 /* WatchCounterStore.swift in Sources */,
 				BC0200142E00000100000001 /* WatchSessionManager.swift in Sources */,
 				BC0200152E00000100000001 /* WatchChantPlayer.swift in Sources */,
+				BC02001C2E00000100000001 /* WatchBeatTracker.swift in Sources */,
 				BC0200162E00000100000001 /* WatchStrings.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

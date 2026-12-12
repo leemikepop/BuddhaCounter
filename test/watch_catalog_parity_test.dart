@@ -41,6 +41,8 @@ void main() {
         reason: 'Missing source audio file: $sourceAsset',
       );
       expect(item['watchFile'], 'song_$id.m4a');
+      expect((item['beatIntervalMs'] as num).toInt(), greaterThan(0));
+      expect(item['phraseMarkersMs'], isA<List<dynamic>>());
 
       final titles = item['titles'] as Map<String, dynamic>;
       final artists = item['artists'] as Map<String, dynamic>;
@@ -59,6 +61,7 @@ void main() {
       'ios/BuddhaCounterWatch/WatchCounterStore.swift',
       'ios/BuddhaCounterWatch/WatchSessionManager.swift',
       'ios/BuddhaCounterWatch/WatchChantPlayer.swift',
+      'ios/BuddhaCounterWatch/WatchBeatTracker.swift',
       'ios/BuddhaCounterWatch/WatchStrings.swift',
       'ios/BuddhaCounterWatch/Info.plist',
       'ios/BuddhaCounterWatch/chant_catalog.json',
@@ -77,6 +80,7 @@ void main() {
     final pbxproj =
         File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync();
     expect(pbxproj, contains('WatchSyncBridge.swift'));
+    expect(pbxproj, contains('WatchBeatTracker.swift'));
     expect(pbxproj, contains('BuddhaCounterWatch'));
     expect(pbxproj, contains('app.CountApp.watchkitapp'));
     expect(pbxproj, contains('Embed Watch Content'));

@@ -11,30 +11,43 @@ import '../platform/app_platform.dart';
 /// 來自 Apple Watch 的單筆離線／即時念佛計數批次。
 ///
 /// 每個批次皆帶不可變 [batchId] 與對應日期 [dateKey]（`yyyy-MM-dd`），
+/// 支援手動聲數 [delta] 與自動計數聲數 [autoDelta]，
 /// 即使手錶離線跨越多日，連回 iPhone 後仍能把聲數精準歸入正確日期且不重複累加。
 class WatchCountBatch {
   const WatchCountBatch({
     required this.batchId,
     required this.dateKey,
-    required this.delta,
+    this.delta = 0,
+    this.autoDelta = 0,
     required this.timestampMs,
   });
 
   final String batchId;
   final String dateKey;
   final int delta;
+  final int autoDelta;
   final int timestampMs;
+
+  int get totalDelta => delta + autoDelta;
 
   static WatchCountBatch? fromMap(Map<dynamic, dynamic> map) {
     final batchId = (map['batchId'] as String?)?.trim() ?? '';
     final dateKey = (map['dateKey'] as String?)?.trim() ?? '';
     final delta = (map['delta'] as num?)?.toInt() ?? 0;
+    final autoDelta = (map['autoDelta'] as num?)?.toInt() ?? 0;
     final timestampMs = (map['timestamp'] as num?)?.toInt() ?? 0;
-    if (batchId.isEmpty || dateKey.isEmpty || delta <= 0) return null;
+    if (batchId.isEmpty ||
+        dateKey.isEmpty ||
+        delta < 0 ||
+        autoDelta < 0 ||
+        (delta + autoDelta) <= 0) {
+      return null;
+    }
     final batch = WatchCountBatch(
       batchId: batchId,
       dateKey: dateKey,
       delta: delta,
+      autoDelta: autoDelta,
       timestampMs: timestampMs,
     );
     if (batch.parseDate() == null) return null;

@@ -241,17 +241,26 @@ class PracticeController extends ChangeNotifier {
     var totalAdded = 0;
 
     for (final batch in batches) {
-      if (batch.batchId.isEmpty || batch.delta <= 0) continue;
+      if (batch.batchId.isEmpty ||
+          batch.delta < 0 ||
+          batch.autoDelta < 0 ||
+          batch.totalDelta <= 0) {
+        continue;
+      }
       final date = batch.parseDate();
       if (date == null) continue;
 
       ackIds.add(batch.batchId);
       if (!_appliedWatchBatchIds.add(batch.batchId)) continue;
 
-      await _records.addCount(date, manual: batch.delta);
+      await _records.addCount(
+        date,
+        manual: batch.delta,
+        auto: batch.autoDelta,
+      );
       if (_disposed) return totalAdded;
 
-      totalAdded += batch.delta;
+      totalAdded += batch.totalDelta;
       if (_isToday(date)) {
         _markActiveToday();
       }

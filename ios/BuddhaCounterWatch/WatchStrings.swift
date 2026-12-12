@@ -34,22 +34,6 @@ struct WatchStrings {
     }
   }
 
-  var tapToCount: String {
-    switch lang {
-    case .zhHant: return "點擊計數"
-    case .zhHans: return "点击计数"
-    case .en: return "Tap"
-    }
-  }
-
-  var todayPrefix: String {
-    switch lang {
-    case .zhHant: return "今日"
-    case .zhHans: return "今日"
-    case .en: return "Today"
-    }
-  }
-
   var reset: String {
     switch lang {
     case .zhHant: return "歸零"
@@ -63,6 +47,14 @@ struct WatchStrings {
     case .zhHant: return "確定要歸零手錶計數？"
     case .zhHans: return "确定要归零手表计数？"
     case .en: return "Reset watch counter?"
+    }
+  }
+
+  var resetAutoConfirmTitle: String {
+    switch lang {
+    case .zhHant: return "歸零自動計數與計時？"
+    case .zhHans: return "归零自动计数与计时？"
+    case .en: return "Reset auto count & timer?"
     }
   }
 
@@ -90,11 +82,83 @@ struct WatchStrings {
     }
   }
 
-  var songList: String {
+  var autoCountTitle: String {
     switch lang {
-    case .zhHant: return "曲目"
-    case .zhHans: return "曲目"
-    case .en: return "List"
+    case .zhHant: return "自動計數"
+    case .zhHans: return "自动计数"
+    case .en: return "Auto Count"
+    }
+  }
+
+  var stopConditionTitle: String {
+    switch lang {
+    case .zhHant: return "停止條件"
+    case .zhHans: return "停止条件"
+    case .en: return "Auto Stop"
+    }
+  }
+
+  var unlimited: String {
+    switch lang {
+    case .zhHant: return "不限"
+    case .zhHans: return "不限"
+    case .en: return "None"
+    }
+  }
+
+  var byCountSection: String {
+    switch lang {
+    case .zhHant: return "依聲數"
+    case .zhHans: return "依声数"
+    case .en: return "By Count"
+    }
+  }
+
+  var byTimerSection: String {
+    switch lang {
+    case .zhHant: return "依時間"
+    case .zhHans: return "依时间"
+    case .en: return "By Timer"
+    }
+  }
+
+  func countOption(_ n: Int) -> String {
+    switch lang {
+    case .zhHant: return "\(n) 聲"
+    case .zhHans: return "\(n) 声"
+    case .en: return "\(n) chants"
+    }
+  }
+
+  func minutesOption(_ m: Int) -> String {
+    switch lang {
+    case .zhHant: return "\(m) 分鐘"
+    case .zhHans: return "\(m) 分钟"
+    case .en: return "\(m) min"
+    }
+  }
+
+  func minutesShort(_ m: Int) -> String {
+    switch lang {
+    case .zhHant: return "\(m)分"
+    case .zhHans: return "\(m)分"
+    case .en: return "\(m)m"
+    }
+  }
+
+  func remainingText(_ formatted: String) -> String {
+    switch lang {
+    case .zhHant: return "剩餘 \(formatted)"
+    case .zhHans: return "剩余 \(formatted)"
+    case .en: return "Left \(formatted)"
+    }
+  }
+
+  func targetBeatsBadge(_ target: Int) -> String {
+    switch lang {
+    case .zhHant: return "目標 \(target)"
+    case .zhHans: return "目标 \(target)"
+    case .en: return "Goal \(target)"
     }
   }
 
@@ -114,11 +178,35 @@ struct WatchStrings {
     }
   }
 
+  var moreActionsTitle: String {
+    switch lang {
+    case .zhHant: return "選項"
+    case .zhHans: return "选项"
+    case .en: return "Options"
+    }
+  }
+
+  var minusOneAction: String {
+    switch lang {
+    case .zhHant: return "自動計數 −1"
+    case .zhHans: return "自动计数 −1"
+    case .en: return "Auto Count −1"
+    }
+  }
+
+  var resetAutoAction: String {
+    switch lang {
+    case .zhHant: return "歸零自動計數"
+    case .zhHans: return "归零自动计数"
+    case .en: return "Reset Auto Count"
+    }
+  }
+
   var volumeAndOutput: String {
     switch lang {
-    case .zhHant: return "音量"
-    case .zhHans: return "音量"
-    case .en: return "Audio"
+    case .zhHant: return "音量與音訊輸出"
+    case .zhHans: return "音量与音频输出"
+    case .en: return "Volume & Audio"
     }
   }
 
@@ -135,22 +223,6 @@ struct WatchStrings {
     case .zhHant: return "今日功課"
     case .zhHans: return "今日功课"
     case .en: return "Today's Practice"
-    }
-  }
-
-  var dailyGoalLabel: String {
-    switch lang {
-    case .zhHant: return "每日目標"
-    case .zhHans: return "每日目标"
-    case .en: return "Daily Goal"
-    }
-  }
-
-  var noGoalSet: String {
-    switch lang {
-    case .zhHant: return "未設定"
-    case .zhHans: return "未设定"
-    case .en: return "Not set"
     }
   }
 

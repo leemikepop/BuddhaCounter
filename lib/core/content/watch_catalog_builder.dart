@@ -42,6 +42,8 @@ List<Map<String, dynamic>> buildWatchChantCatalog() {
           'id': base.id,
           'sourceAsset': 'assets/${base.assetPath}',
           'watchFile': 'song_${base.id}.m4a',
+          'beatIntervalMs': base.effectiveBeatIntervalMs,
+          'phraseMarkersMs': base.phraseMarkersMs,
           'titles': <String, String>{
             'zh-Hant': resolveTitle(base, zhHantContent),
             'zh-Hans': resolveTitle(base, zhHansContent),

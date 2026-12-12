@@ -167,9 +167,13 @@ final class WatchSyncBridge: NSObject, FlutterPlugin, FlutterStreamHandler, WCSe
 
     for item in rawBatches {
       guard let batchId = item["batchId"] as? String, !batchId.isEmpty,
-            let dateKey = item["dateKey"] as? String, !dateKey.isEmpty,
-            let delta = (item["delta"] as? NSNumber)?.intValue, delta > 0
+            let dateKey = item["dateKey"] as? String, !dateKey.isEmpty
       else {
+        continue
+      }
+      let delta = (item["delta"] as? NSNumber)?.intValue ?? 0
+      let autoDelta = (item["autoDelta"] as? NSNumber)?.intValue ?? 0
+      guard delta >= 0, autoDelta >= 0, (delta + autoDelta) > 0 else {
         continue
       }
       if ackedSet.contains(batchId) || pendingIds.contains(batchId) {
@@ -181,6 +185,7 @@ final class WatchSyncBridge: NSObject, FlutterPlugin, FlutterStreamHandler, WCSe
         "batchId": batchId,
         "dateKey": dateKey,
         "delta": delta,
+        "autoDelta": autoDelta,
         "timestamp": timestamp,
       ]
       pending.append(normalized)
