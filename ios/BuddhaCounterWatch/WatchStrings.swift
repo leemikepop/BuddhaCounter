@@ -138,14 +138,6 @@ struct WatchStrings {
     }
   }
 
-  func minutesShort(_ m: Int) -> String {
-    switch lang {
-    case .zhHant: return "\(m)分"
-    case .zhHans: return "\(m)分"
-    case .en: return "\(m)m"
-    }
-  }
-
   func remainingText(_ formatted: String) -> String {
     switch lang {
     case .zhHant: return "剩餘 \(formatted)"
@@ -175,14 +167,6 @@ struct WatchStrings {
     case .zhHant: return "列表循環"
     case .zhHans: return "列表循环"
     case .en: return "Loop All"
-    }
-  }
-
-  var moreActionsTitle: String {
-    switch lang {
-    case .zhHant: return "選項"
-    case .zhHans: return "选项"
-    case .en: return "Options"
     }
   }
 

@@ -202,12 +202,14 @@ private struct AutoCountPlayerPageView: View {
 
   @State private var showSongPicker = false
   @State private var showStopCondition = false
-  @State private var showMoreSheet = false
+  @State private var showResetAutoConfirm = false
+  @State private var showNowPlaying = false
 
   var body: some View {
     let s = store.strings
     let lang = store.lang
     let song = player.currentSong
+    let canResetAuto = store.autoSessionCount > 0 || player.autoElapsedSeconds > 0
 
     VStack(spacing: 5) {
       // 頂部：可點擊選曲的佛曲名稱列
@@ -294,27 +296,22 @@ private struct AutoCountPlayerPageView: View {
         .buttonStyle(.plain)
       }
 
-      // 底部：停止條件 / 單曲・列表循環 / 更多（−1、歸零、音量）
-      HStack(spacing: 6) {
+      // 底部：全部功能以純圖示一排展開（停止條件 / 循環 / −1 / 歸零 / 音量）
+      HStack(spacing: 4) {
         Button {
           showStopCondition = true
         } label: {
-          HStack(spacing: 3) {
-            Image(systemName: player.autoStopMinutes > 0 ? "timer" : "flag.fill")
-              .font(.system(size: 10, weight: .semibold))
-            Text(stopConditionChipLabel(strings: s))
-              .font(.system(size: 11, weight: .medium, design: .rounded))
-              .monospacedDigit()
-              .lineLimit(1)
-          }
-          .foregroundColor(player.hasStopCondition ? .black : WatchTheme.warmGold)
-          .frame(maxWidth: .infinity)
-          .padding(.vertical, 6)
-          .background(
-            Capsule().fill(player.hasStopCondition ? WatchTheme.accent : WatchTheme.cardBg)
-          )
+          Image(systemName: player.autoStopMinutes > 0 ? "timer" : "flag.fill")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundColor(player.hasStopCondition ? .black : WatchTheme.warmGold)
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(
+              Capsule().fill(player.hasStopCondition ? WatchTheme.accent : WatchTheme.cardBg)
+            )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(s.stopConditionTitle)
 
         Button {
           player.toggleLoopMode()
@@ -322,27 +319,55 @@ private struct AutoCountPlayerPageView: View {
           Image(systemName: player.loopSingle ? "repeat.1" : "repeat")
             .font(.system(size: 12, weight: .semibold))
             .foregroundColor(WatchTheme.warmGold)
-            .frame(width: 34)
-            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
             .background(Capsule().fill(WatchTheme.cardBg))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(player.loopSingle ? s.loopSingle : s.loopList)
 
         Button {
-          showMoreSheet = true
+          store.decrementAuto()
         } label: {
-          Image(systemName: "ellipsis")
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundColor(.white)
-            .frame(width: 34)
-            .padding(.vertical, 6)
+          Text("−1")
+            .font(.system(size: 11, weight: .semibold, design: .rounded))
+            .foregroundColor(store.autoSessionCount > 0 ? .white : .gray.opacity(0.5))
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
             .background(Capsule().fill(WatchTheme.cardBg))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(s.moreActionsTitle)
+        .disabled(store.autoSessionCount == 0)
+        .accessibilityLabel(s.minusOneAction)
+
+        Button {
+          showResetAutoConfirm = true
+        } label: {
+          Image(systemName: "arrow.counterclockwise")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundColor(canResetAuto ? WatchTheme.warmGold : .gray.opacity(0.5))
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(Capsule().fill(WatchTheme.cardBg))
+        }
+        .buttonStyle(.plain)
+        .disabled(!canResetAuto)
+        .accessibilityLabel(s.resetAutoAction)
+
+        Button {
+          showNowPlaying = true
+        } label: {
+          Image(systemName: "speaker.wave.2")
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(Capsule().fill(WatchTheme.cardBg))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(s.volumeAndOutput)
       }
-      .padding(.horizontal, 4)
+      .padding(.horizontal, 2)
     }
     .padding(.vertical, 2)
     .sheet(isPresented: $showSongPicker) {
@@ -351,8 +376,22 @@ private struct AutoCountPlayerPageView: View {
     .sheet(isPresented: $showStopCondition) {
       AutoStopConditionSheetView(isPresented: $showStopCondition)
     }
-    .sheet(isPresented: $showMoreSheet) {
-      AutoCountMoreSheetView(isPresented: $showMoreSheet)
+    .sheet(isPresented: $showNowPlaying) {
+      NowPlayingView()
+    }
+    .confirmationDialog(
+      s.resetAutoConfirmTitle,
+      isPresented: $showResetAutoConfirm,
+      titleVisibility: .visible
+    ) {
+      Button(s.reset, role: .destructive) {
+        player.stopAll()
+        store.resetAutoSession()
+        player.resetAutoElapsed()
+      }
+      Button(s.cancel, role: .cancel) {}
+    } message: {
+      Text(s.resetConfirmMessage)
     }
   }
 
@@ -367,16 +406,6 @@ private struct AutoCountPlayerPageView: View {
       return "\(s.autoCountTitle) · \(player.formattedAutoElapsed())"
     }
     return s.autoCountTitle
-  }
-
-  private func stopConditionChipLabel(strings s: WatchStrings) -> String {
-    if player.autoTargetBeats > 0 {
-      return "\(player.autoTargetBeats)"
-    }
-    if player.autoStopMinutes > 0 {
-      return s.minutesShort(player.autoStopMinutes)
-    }
-    return s.unlimited
   }
 }
 
@@ -501,62 +530,6 @@ private struct AutoStopConditionSheetView: View {
       }
     }
     .navigationTitle(s.stopConditionTitle)
-  }
-}
-
-// MARK: - 自動計數更多選項（−1 / 歸零 / 系統音量與輸出）
-
-private struct AutoCountMoreSheetView: View {
-  @EnvironmentObject var store: WatchCounterStore
-  @EnvironmentObject var player: WatchChantPlayer
-  @Binding var isPresented: Bool
-
-  @State private var showResetConfirm = false
-  @State private var showNowPlaying = false
-
-  var body: some View {
-    let s = store.strings
-    List {
-      Button {
-        store.decrementAuto()
-        isPresented = false
-      } label: {
-        Label(s.minusOneAction, systemImage: "minus.circle")
-      }
-      .disabled(store.autoSessionCount == 0)
-
-      Button(role: .destructive) {
-        showResetConfirm = true
-      } label: {
-        Label(s.resetAutoAction, systemImage: "arrow.counterclockwise")
-      }
-      .disabled(store.autoSessionCount == 0 && player.autoElapsedSeconds == 0)
-
-      Button {
-        showNowPlaying = true
-      } label: {
-        Label(s.volumeAndOutput, systemImage: "speaker.wave.2")
-      }
-    }
-    .navigationTitle(s.moreActionsTitle)
-    .confirmationDialog(
-      s.resetAutoConfirmTitle,
-      isPresented: $showResetConfirm,
-      titleVisibility: .visible
-    ) {
-      Button(s.reset, role: .destructive) {
-        player.stopAll()
-        store.resetAutoSession()
-        player.resetAutoElapsed()
-        isPresented = false
-      }
-      Button(s.cancel, role: .cancel) {}
-    } message: {
-      Text(s.resetConfirmMessage)
-    }
-    .sheet(isPresented: $showNowPlaying) {
-      NowPlayingView()
-    }
   }
 }
 
