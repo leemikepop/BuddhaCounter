@@ -586,7 +586,7 @@ final class WatchChantPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate 
         info[MPMediaItemPropertyPlaybackDuration] = player.duration
       }
       if player.currentTime.isFinite && player.currentTime >= 0 {
-        info[MPMediaItemPropertyElapsedPlaybackTime] = player.currentTime
+        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = player.currentTime
       }
     }
     MPNowPlayingInfoCenter.default().nowPlayingInfo = info
